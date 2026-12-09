@@ -20,8 +20,8 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _cand in (HERE / "src", HERE.parent / "src"):
-    if (_cand / "reefer_predict").is_dir() and str(_cand) not in sys.path:
+for _cand in (HERE / "src", HERE.parent / "src", HERE):
+    if _cand.is_dir() and str(_cand) not in sys.path and (_cand == HERE or (_cand / "reefer_predict").is_dir()):
         sys.path.insert(0, str(_cand))
 
 import gradio as gr  # noqa: E402
@@ -38,8 +38,7 @@ from reefer_predict.i18n import level_label, set_language, target_label  # noqa:
 from reefer_predict.pipeline import train  # noqa: E402
 from reefer_predict.plots import container_timeline_chart, fleet_risk_chart  # noqa: E402
 from reefer_predict.simulate import simulate_dataset  # noqa: E402
-
-GITHUB_URL = "https://github.com/eduardoceballos666/REEFER_SOFTWARE"
+from web_ui import CSS, GITHUB_URL, H, NOTEBOOK_URL, gallery_html, hero_html  # noqa: E402
 
 # Limits that keep a small shared server healthy (the command line has none of them).
 MAX_FILES = 300
@@ -62,8 +61,9 @@ TEXT: dict[str, dict[str, str]] = {
             "reales, mira primero la tabla de evaluación. Los archivos que subes se procesan en el servidor y se borran en "
             "aproximadamente una hora; si tus registros son confidenciales, usa la versión local (ver *Ayuda*)."
         ),
-        "tab_demo": "Demo con datos simulados",
-        "tab_logs": "Mis registros",
+        "tab_examples": "📊 Ejemplos del cuaderno",
+        "tab_demo": "🧪 Demo con datos simulados",
+        "tab_logs": "📂 Mis registros",
         "demo_intro": (
             "Simula viajes de contenedores Carrier y StarCool con clima de Guayaquil (calor y más fallas), entrena el "
             "modelo y muestra los resultados. Tarda un par de minutos."
@@ -160,7 +160,7 @@ TEXT: dict[str, dict[str, str]] = {
         "p_read": "Leyendo registros…",
         "p_train": "Entrenando el modelo (es la parte lenta)…",
         "p_score": "Evaluando contenedores…",
-        "footer": f"reefer-predict · [Código en GitHub]({GITHUB_URL}) · Interfaz en español e inglés",
+        "footer": f"reefer-predict · [Código en GitHub]({GITHUB_URL}) · [Cuaderno en Colab]({NOTEBOOK_URL}) · Interfaz en español e inglés",
         "help": """
 **Cómo sacar los registros de cada equipo**
 
@@ -205,8 +205,9 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
             "logs, look at the evaluation table first. Files you upload are processed on the server and deleted after about "
             "an hour; if your logs are confidential, use the local version (see *Help*)."
         ),
-        "tab_demo": "Demo with simulated data",
-        "tab_logs": "My logs",
+        "tab_examples": "📊 Notebook examples",
+        "tab_demo": "🧪 Demo with simulated data",
+        "tab_logs": "📂 My logs",
         "demo_intro": (
             "Simulates Carrier and StarCool container trips with a Guayaquil climate (heat and more failures), trains the "
             "model and shows the results. It takes a couple of minutes."
@@ -302,7 +303,7 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
         "p_read": "Reading logs…",
         "p_train": "Training the model (the slow part)…",
         "p_score": "Scoring containers…",
-        "footer": f"reefer-predict · [Code on GitHub]({GITHUB_URL}) · Interface in Spanish and English",
+        "footer": f"reefer-predict · [Code on GitHub]({GITHUB_URL}) · [Notebook on Colab]({NOTEBOOK_URL}) · Interface in Spanish and English",
         "help": """
 **How to get the logs out of each unit**
 
@@ -719,30 +720,32 @@ def render(lang, st, current_cid=None):
 
 
 # ------------------------------------------------------------------------------------- layout
-CSS = """
-.gradio-container {max-width: 1120px !important; margin: auto;}
-#lang-box {max-width: 260px; margin-left: auto;}
-#footer {text-align: center; color: #666; font-size: 0.9em; padding: 12px 0;}
-"""
+# (los estilos, el encabezado con fotos y la galería de ejemplos están en web_ui.py)
 
 
 def build_app() -> gr.Blocks:
     REG.clear()
     es = "es"
-    with gr.Blocks(title="REEFER", delete_cache=(1800, 3600)) as demo:
+    with gr.Blocks(title="REEFER · Carrier y StarCool", delete_cache=(1800, 3600)) as demo:
         state = gr.State(None)
 
         with gr.Row():
             with gr.Column(scale=4):
-                reg(gr.Markdown(T(es, "title")), value="title")
-            with gr.Column(scale=1, min_width=200):
+                pass
+            with gr.Column(scale=1, min_width=220):
                 lang_radio = gr.Radio(
                     choices=[("Español", "es"), ("English", "en")], value="es",
                     label="Idioma / Language", elem_id="lang-box",
                 )
-        reg(gr.Markdown(T(es, "notice")), value="notice")
+        reg(gr.HTML(hero_html(es)), value=hero_html)
+        reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
 
         with gr.Tabs():
+            with gr.Tab(T(es, "tab_examples")) as tab_examples:
+                reg(tab_examples, label="tab_examples")
+                reg(gr.Markdown(f"### {H[es]['gal_title']}"), value=lambda lang: f"### {H[lang]['gal_title']}")
+                reg(gr.HTML(gallery_html(es)), value=gallery_html)
+
             with gr.Tab(T(es, "tab_demo")) as tab_demo:
                 reg(tab_demo, label="tab_demo")
                 reg(gr.Markdown(T(es, "demo_intro")), value="demo_intro")
@@ -835,5 +838,8 @@ def build_app() -> gr.Blocks:
 demo = build_app()
 
 if __name__ == "__main__":
-    demo.launch(theme=gr.themes.Soft(primary_hue="blue", neutral_hue="slate"), css=CSS, max_file_size="40mb",
-                ssr_mode=False)
+    THEME = gr.themes.Soft(
+        primary_hue="blue", secondary_hue="teal", neutral_hue="slate", text_size="lg", radius_size="lg",
+        font=["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
+    )
+    demo.launch(theme=THEME, css=CSS, max_file_size="40mb", ssr_mode=False)

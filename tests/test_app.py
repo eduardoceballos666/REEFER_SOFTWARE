@@ -124,3 +124,17 @@ def test_two_visitors_in_different_languages_do_not_mix(sim_dir):
     with ThreadPoolExecutor(2) as ex:
         a, b = ex.map(visit, ["es", "en"])
     assert "al menos" in a and "at least" in b
+
+
+def test_web_presentation_has_both_languages_and_its_images():
+    """The header texts and every chart explanation exist in Spanish and English, and each chart file is in docs/."""
+    import web_gallery
+    import web_ui
+
+    assert set(web_ui.H["es"]) == set(web_ui.H["en"])
+    for g in web_gallery.GALERIA:
+        assert set(g["es"]) == set(g["en"]) == {"title", "what", "read", "example"}
+        assert (Path(__file__).resolve().parent.parent / "docs" / "ejemplos" / g["file"]).is_file()
+    for lang in ("es", "en"):
+        assert "REEFER" in web_ui.hero_html(lang)
+        assert web_ui.gallery_html(lang).count('class="rf-card"') == len(web_gallery.GALERIA)

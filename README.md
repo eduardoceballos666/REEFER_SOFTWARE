@@ -58,7 +58,9 @@ pip install -e ".[web]"
 python app.py               # abre http://127.0.0.1:7860
 ```
 
-Tiene un selector **Español / English** que cambia toda la página, incluidos los gráficos y los motivos de cada alerta, sin volver a calcular. Dos pestañas:
+Tiene un selector **Español / English** que cambia toda la página, incluidos los gráficos y los motivos de cada alerta, sin volver a calcular. Encabezado con fotos de equipos Carrier y StarCool y tres pestañas:
+
+- **Ejemplos del cuaderno:** los seis gráficos del cuaderno (en `docs/ejemplos/`), cada uno con su explicación. Las fotos y los gráficos se cargan desde este repositorio (`docs/img/` y `docs/ejemplos/`).
 
 - **Demo con datos simulados:** simula viajes (clima de Guayaquil o templado), entrena y muestra los resultados (más o menos 1 minuto con 40 viajes en una computadora normal).
 - **Mis registros:** sube archivos CSV/TXT/TSV/LOG (o un ZIP) y se entrena con ellos. Opcionalmente sube «viajes nuevos» para evaluarlos con un modelo entrenado en el historial. Las opciones avanzadas permiten forzar marca, unidad, tolerancias, correspondencia de columnas y fila del encabezado.
@@ -72,7 +74,7 @@ bash scripts/build_space.sh
 hf upload eduardoceballos/REEFER space_build . --repo-type space
 ```
 
-Hay un cuaderno listo para Jupyter o Google Colab con el flujo completo y los gráficos: `notebooks/prediccion_de_fallas_reefers.ipynb` (ya trae los resultados de una corrida con datos simulados; con `LOG_DIR = None` simula y con una ruta lee tus registros). La copia ejecutada en Google Colab está en `notebooks/prediccion_de_fallas_reefers_colab.ipynb` (su primera celda descomprime `/content/reefer_predict.zip`, así que hay que subir ese ZIP a la sesión de Colab antes de ejecutarla).
+Hay un cuaderno listo para Jupyter o Google Colab con el flujo completo y los gráficos: `notebooks/prediccion_de_fallas_reefers.ipynb` (ya trae los resultados de una corrida con datos simulados; con `LOG_DIR = None` simula y con una ruta lee tus registros). La versión para Google Colab está en `notebooks/prediccion_de_fallas_reefers_colab.ipynb` ([abrirla en Colab](https://colab.research.google.com/github/eduardoceballos666/REEFER_SOFTWARE/blob/main/notebooks/prediccion_de_fallas_reefers_colab.ipynb)); su primera celda clona este repositorio si hace falta, así que no hay que subir nada. Los dos cuadernos están completamente en español, con la explicación de cada sección y de cada gráfico, e incluyen una sección de gráficos adicionales de la flota (necesita `seaborn`: `pip install -e ".[notebook]"`).
 
 En `examples/` hay una corrida de muestra: `informe_de_riesgo.csv`, `evaluacion_del_modelo.csv`, `grafico_flota.png` y `grafico_contenedor.png`.
 
@@ -167,6 +169,16 @@ print(localize_summary(tabla).head())
 
 `lineas` es un diccionario con la línea de tiempo de riesgo de cada contenedor; con `reefer_predict.plots` (`fleet_risk_chart`, `container_timeline_chart`) se dibujan los dos gráficos de `examples/`.
 
+### Gráficos de ejemplo
+
+Producidos por el cuaderno con 80 viajes simulados (clima de Guayaquil, semilla 11). Con datos simulados sirven para aprender a leerlos; no prueban nada sobre contenedores reales.
+
+| | |
+|---|---|
+| ![Ranking de riesgo de la flota](docs/ejemplos/1_ranking_flota.png) | ![Línea de tiempo de un contenedor](docs/ejemplos/2_linea_de_tiempo.png) |
+| ![Niveles de riesgo y anomalía](docs/ejemplos/3_niveles_y_anomalia.png) | ![Anomalía por marca](docs/ejemplos/4_anomalia_por_marca.png) |
+| ![Anomalía frente a horas de viaje](docs/ejemplos/5_anomalia_vs_horas.png) | ![Horas de viaje por nivel de riesgo](docs/ejemplos/6_horas_por_nivel.png) |
+
 ## Estructura
 
 ```
@@ -181,6 +193,9 @@ src/reefer_predict/
   i18n.py       textos en español e inglés
   cli.py        comando reefer-predict
 app.py          interfaz web (Gradio), español e inglés
+web_ui.py       estilos, encabezado con fotos y galería de la interfaz web
+web_gallery.py  explicación (ES/EN) de cada gráfico de ejemplo
+docs/           img/ (fotos de los equipos) y ejemplos/ (gráficos del cuaderno)
 space/          configuración del Hugging Face Space (README con metadatos, requirements)
 scripts/        build_space.sh: arma la carpeta del Space
 tests/          pruebas (pytest; las de la interfaz se omiten si no hay Gradio)
@@ -203,6 +218,6 @@ Pruebas: `pytest` (tardan un par de minutos porque entrenan modelos con datos si
 
 - **Web interface** (Spanish / English toggle): https://huggingface.co/spaces/eduardoceballos/REEFER — run locally with `pip install -e ".[web]" && python app.py`.
 - **Command line:** `reefer-predict --lang en simulate | inspect | train | score` (see *Inicio rápido* above; the Spanish docs apply as written).
-- **Notebook:** `notebooks/prediccion_de_fallas_reefers.ipynb` (Spanish; call `set_language("en")` for English). The copy executed in Google Colab is `notebooks/prediccion_de_fallas_reefers_colab.ipynb` (its first code cell unzips `/content/reefer_predict.zip`, so upload that ZIP to the Colab session first).
+- **Notebook:** `notebooks/prediccion_de_fallas_reefers.ipynb` (Spanish; call `set_language("en")` for English). The Google Colab version is `notebooks/prediccion_de_fallas_reefers_colab.ipynb` (its first code cell clones this repository if needed, so there is nothing to upload). Both notebooks are fully in Spanish and explain every section and chart.
 
 Important: it has **only been tested on simulated data**, the export layouts of Carrier and StarCool are an informed assumption (fix with a column map), Carrier `.dcx` files must be exported to CSV/text first, and the StarCool alarm catalogue is unverified against the official manual. Train it on your own logs and read the evaluation table before trusting any number.
