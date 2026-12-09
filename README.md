@@ -72,7 +72,7 @@ bash scripts/build_space.sh
 hf upload eduardoceballos/REEFER space_build . --repo-type space
 ```
 
-Hay un cuaderno listo para Jupyter o Google Colab con el flujo completo y los gráficos: `notebooks/prediccion_de_fallas_reefers.ipynb` (ya trae los resultados de una corrida con datos simulados; con `LOG_DIR = None` simula y con una ruta lee tus registros).
+Hay un cuaderno listo para Jupyter o Google Colab con el flujo completo y los gráficos: `notebooks/prediccion_de_fallas_reefers.ipynb` (ya trae los resultados de una corrida con datos simulados; con `LOG_DIR = None` simula y con una ruta lee tus registros). La copia ejecutada en Google Colab está en `notebooks/prediccion_de_fallas_reefers_colab.ipynb` (su primera celda descomprime `/content/reefer_predict.zip`, así que hay que subir ese ZIP a la sesión de Colab antes de ejecutarla).
 
 En `examples/` hay una corrida de muestra: `informe_de_riesgo.csv`, `evaluacion_del_modelo.csv`, `grafico_flota.png` y `grafico_contenedor.png`.
 
@@ -203,6 +203,6 @@ Pruebas: `pytest` (tardan un par de minutos porque entrenan modelos con datos si
 
 - **Web interface** (Spanish / English toggle): https://huggingface.co/spaces/eduardoceballos/REEFER — run locally with `pip install -e ".[web]" && python app.py`.
 - **Command line:** `reefer-predict --lang en simulate | inspect | train | score` (see *Inicio rápido* above; the Spanish docs apply as written).
-- **Notebook:** `notebooks/prediccion_de_fallas_reefers.ipynb` (Spanish; call `set_language("en")` for English).
+- **Notebook:** `notebooks/prediccion_de_fallas_reefers.ipynb` (Spanish; call `set_language("en")` for English). The copy executed in Google Colab is `notebooks/prediccion_de_fallas_reefers_colab.ipynb` (its first code cell unzips `/content/reefer_predict.zip`, so upload that ZIP to the Colab session first).
 
 Important: it has **only been tested on simulated data**, the export layouts of Carrier and StarCool are an informed assumption (fix with a column map), Carrier `.dcx` files must be exported to CSV/text first, and the StarCool alarm catalogue is unverified against the official manual. Train it on your own logs and read the evaluation table before trusting any number.
