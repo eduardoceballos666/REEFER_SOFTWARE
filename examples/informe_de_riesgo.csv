@@ -1,0 +1,101 @@
+contenedor,marca,fecha_hora,horas_de_viaje,consigna_c,error_temp_control_c,en_excursion_ahora,riesgo_exc_6h,riesgo_exc_12h,riesgo_exc_24h,riesgo_alarma_6h,riesgo_alarma_12h,riesgo_alarma_24h,anomalia,nivel,motivos
+CMAU0319712,carrier,2026-07-18 23:00:00,323.0,-18.0,2.0,False,0.027,0.027,0.118,1.0,,,0.945,ALTO,alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +2.2 (habitual +0.0); presión de succión vs su base: +71% (habitual +0%)
+CMAU2456458,carrier,2026-07-02 11:00:00,400.0,-15.0,27.8,False,0.923,0.992,1.0,0.053,0.006,0.013,0.986,ALTO,temperatura de control vs consigna (promedio 6 h): +25.8 (habitual +0.0); temperatura de control vs consigna (ahora): +27.8 (habitual +0.0); presión de succión vs su base: +158% (habitual +0%)
+FCIU3024325,carrier,2026-07-08 04:00:00,498.0,3.0,4.5,True,0.923,0.8,0.933,0.053,1.0,,0.979,ALTO,excursión de temperatura en curso; alarmas en las últimas 24 h: 1 (habitual 0); temperatura de control vs consigna (promedio 6 h): +5.1 (habitual +0.0); temperatura de control vs consigna (ahora): +4.5 (habitual +0.0)
+FCIU9229209,carrier,2026-05-28 21:00:00,464.0,-18.0,10.1,True,0.875,0.992,1.0,0.042,0.038,0.013,0.942,ALTO,excursión de temperatura en curso; temperatura de control vs consigna (promedio 6 h): +10.5 (habitual +0.0); temperatura de control vs consigna (ahora): +10.1 (habitual +0.0); presión de succión vs su base: +95% (habitual +0%)
+MRKU3460940,carrier,2026-09-02 05:00:00,630.0,-18.0,5.0,False,0.923,0.992,1.0,1.0,,,0.922,ALTO,alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +5.7 (habitual +0.0); temperatura de control vs consigna (ahora): +5.0 (habitual +0.0)
+MSKU3274145,carrier,2026-05-04 16:00:00,428.0,-15.0,4.8,False,0.875,0.992,1.0,1.0,,,0.934,ALTO,alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +2.7 (habitual +0.0); temperatura de control vs consigna (ahora): +4.8 (habitual +0.0)
+SEGU4872166,carrier,2026-05-27 16:00:00,288.0,-18.0,23.0,True,1.0,1.0,1.0,0.926,,,0.991,ALTO,excursión de temperatura en curso; alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +22.5 (habitual +0.0); temperatura de control vs consigna (ahora): +23.0 (habitual +0.0)
+SEGU6746758,carrier,2026-06-22 08:00:00,476.0,-20.0,4.7,True,0.923,0.992,1.0,0.004,0.006,0.011,0.92,ALTO,excursión de temperatura en curso; temperatura de control vs consigna (promedio 6 h): +5.0 (habitual +0.0); temperatura de control vs consigna (ahora): +4.7 (habitual +0.0); presión de succión vs su base: +73% (habitual +0%)
+SEGU9459200,carrier,2026-04-28 04:00:00,379.0,-15.0,18.33,False,0.923,0.992,1.0,1.0,,,0.967,ALTO,alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +15.2 (habitual +0.0); temperatura de control vs consigna (ahora): +18.3 (habitual +0.0)
+TCLU2490348,carrier,2026-05-28 23:00:00,320.0,-15.0,13.2,True,0.923,1.0,1.0,,,,0.956,ALTO,excursión de temperatura en curso; alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +13.6 (habitual +0.0); temperatura de control vs consigna (ahora): +13.2 (habitual +0.0)
+TCLU9204430,carrier,2026-09-08 04:00:00,626.0,-20.0,0.0,False,0.001,0.004,0.005,0.053,0.125,0.892,0.914,ALTO,diferencia retorno-suministro de aire (promedio 6 h): +6.6 (habitual +1.7); la diferencia retorno-suministro sube respecto a 24 h: -1.2 (habitual +0.0)
+TGHU3264540,carrier,2026-02-13 07:00:00,607.0,-15.0,0.9,False,0.001,0.004,0.01,1.0,,,0.961,ALTO,alarmas en las últimas 24 h: 2 (habitual 0); presión de succión vs su base: +65% (habitual +0%); temperatura de control vs consigna (ahora): +0.9 (habitual +0.0)
+FCIU3882047,starcool,2026-06-13 15:00:00,575.0,-18.0,20.0,True,0.923,0.992,1.0,,,,0.972,ALTO,excursión de temperatura en curso; alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +19.8 (habitual +0.0); temperatura de control vs consigna (ahora): +20.0 (habitual +0.0)
+FCIU4125217,starcool,2026-08-31 10:00:00,543.0,-18.0,21.1,True,0.923,1.0,1.0,,,,0.982,ALTO,excursión de temperatura en curso; alarmas en las últimas 24 h: 2 (habitual 0); temperatura de control vs consigna (promedio 6 h): +21.2 (habitual +0.0); temperatura de control vs consigna (ahora): +21.1 (habitual +0.0)
+CMAU7261361,carrier,2026-04-12 13:00:00,512.0,-18.0,0.5,False,0.001,0.004,0.01,,,,0.922,MEDIO,alarmas en las últimas 24 h: 2 (habitual 0); presión de succión vs su base: +58% (habitual +0%); temperatura de control vs consigna (promedio 6 h): +0.5 (habitual +0.0)
+CMAU9332206,carrier,2026-01-31 19:00:00,634.0,5.0,0.1,False,0.001,0.004,0.006,,,,0.938,MEDIO,alarmas en las últimas 24 h: 1 (habitual 0); presión de succión vs su base: +42% (habitual +0%); corriente del compresor vs su base: +73% (habitual +2%)
+FCIU4079575,carrier,2026-02-01 06:00:00,329.0,3.0,0.1,False,0.001,0.004,0.01,0.004,0.143,0.062,0.81,MEDIO,presión de succión vs su base: +42% (habitual +0%)
+FCIU7914820,starcool,2026-07-06 16:00:00,390.0,-18.0,0.3,False,0.001,0.004,0.01,0.004,0.125,0.013,0.878,MEDIO,diferencia retorno-suministro de aire (promedio 6 h): -1.9 (habitual +1.7)
+MSKU9872669,starcool,2026-08-17 21:00:00,428.0,0.0,-0.1,False,0.001,0.004,0.01,0.002,,,0.963,MEDIO,alarmas en las últimas 24 h: 1 (habitual 0); presión de succión vs su base: +41% (habitual +0%); frecuencia del compresor vs su base: +87% (habitual +2%)
+TGHU5253821,starcool,2026-08-31 16:00:00,333.0,-18.0,0.0,False,0.001,0.004,0.01,0.004,0.125,0.021,0.814,MEDIO,sin señales inusuales
+CMAU0646309,carrier,2026-03-08 04:00:00,344.0,5.0,-0.22,False,0.001,0.004,0.006,0.002,0.004,0.011,0.65,BAJO,sin señales inusuales
+CMAU4879016,carrier,2026-09-05 15:00:00,392.0,13.0,-0.2,False,0.001,0.002,0.005,0.001,0.004,0.011,0.883,BAJO,presión de succión vs su base: +33% (habitual +0%); corriente del compresor vs su base: +58% (habitual +2%)
+CMAU5042030,carrier,2026-07-28 02:00:00,504.0,-18.0,0.1,False,0.001,0.002,0.005,0.002,0.004,0.013,0.351,BAJO,sin señales inusuales
+CMAU5650235,carrier,2026-02-07 07:00:00,468.0,2.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.011,0.355,BAJO,sin señales inusuales
+CMAU5836045,carrier,2026-07-20 10:00:00,466.0,0.0,0.1,False,0.001,0.004,0.016,0.001,0.004,0.013,0.03,BAJO,sin señales inusuales
+CMAU9024923,carrier,2026-03-30 09:00:00,427.0,2.0,-1.3,False,0.001,0.004,0.006,0.004,0.006,0.011,0.825,BAJO,temperatura de control vs consigna (promedio 6 h): -1.6 (habitual +0.0); temperatura de control vs consigna (ahora): -1.3 (habitual +0.0); diferencia retorno-suministro de aire (promedio 6 h): +5.9 (habitual +1.7)
+FCIU4647103,carrier,2026-08-27 01:00:00,586.0,-18.0,-0.11,False,0.001,0.002,0.008,0.001,0.006,0.009,0.442,BAJO,sin señales inusuales
+FCIU6193951,carrier,2026-02-03 12:00:00,390.0,-15.0,1.5,False,0.001,0.004,0.01,0.001,0.004,0.013,0.352,BAJO,temperatura de control vs consigna (ahora): +1.5 (habitual +0.0)
+FCIU9573385,carrier,2026-04-23 14:00:00,390.0,2.000000000000001,0.28,False,0.001,0.004,0.01,0.053,0.047,0.013,0.841,BAJO,presión de succión vs su base: +40% (habitual +0%); corriente del compresor vs su base: +50% (habitual +2%)
+HLXU2571628,carrier,2026-06-04 02:00:00,325.0,-18.0,4.0,False,0.001,0.004,0.01,0.001,0.004,0.013,0.363,BAJO,temperatura de control vs consigna (ahora): +4.0 (habitual +0.0)
+HLXU2812052,carrier,2026-04-22 10:00:00,569.0,13.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.007,0.092,BAJO,sin señales inusuales
+HLXU4101367,carrier,2026-04-17 21:00:00,494.0,12.999999999999998,-0.17,False,0.001,0.004,0.008,0.001,0.0,0.0,0.647,BAJO,sin señales inusuales
+HLXU6190466,carrier,2026-08-24 07:00:00,563.0,0.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.006,0.128,BAJO,sin señales inusuales
+MRKU0578862,carrier,2026-08-04 13:00:00,625.0,-20.0,4.7,False,0.001,0.004,0.01,0.002,0.006,0.013,0.779,BAJO,temperatura de control vs consigna (ahora): +4.7 (habitual +0.0)
+MRKU1427243,carrier,2026-06-13 15:00:00,500.0,-20.0,-0.5,False,0.001,0.004,0.005,0.001,0.004,0.011,0.885,BAJO,inestabilidad de temperatura (6 h): +0.3 (habitual +0.1); temperatura de control vs consigna (ahora): -0.5 (habitual +0.0)
+MRKU5472575,carrier,2026-07-26 06:00:00,478.0,12.999999999999998,0.0,False,0.001,0.004,0.01,0.001,0.004,0.011,0.79,BAJO,presión de succión vs su base: +33% (habitual +0%)
+MSKU1666506,carrier,2026-07-17 00:00:00,426.0,0.0,0.0,False,0.001,0.004,0.016,0.002,0.004,0.011,0.157,BAJO,sin señales inusuales
+MSKU1706804,carrier,2026-03-12 17:00:00,485.0,-18.0,0.1,False,0.001,0.004,0.01,0.004,0.038,0.013,0.785,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +5.5 (habitual +1.7); presión de succión vs su base: -10% (habitual +0%)
+MSKU3508053,carrier,2026-01-24 21:00:00,435.0,5.0,0.0,False,0.056,0.004,0.01,0.001,0.004,0.011,0.236,BAJO,sin señales inusuales
+MSKU6802288,carrier,2026-05-16 06:00:00,288.0,0.0,0.11,False,0.001,0.004,0.01,0.002,0.011,0.013,0.84,BAJO,presión de succión vs su base: +42% (habitual +0%)
+MSKU7162061,carrier,2026-07-02 19:00:00,435.0,0.0,3.1,False,0.001,0.004,0.01,0.001,0.004,0.013,0.598,BAJO,temperatura de control vs consigna (ahora): +3.1 (habitual +0.0)
+MSKU9282214,carrier,2026-01-24 01:00:00,312.0,-15.0,0.1,False,0.001,0.004,0.005,0.001,0.004,0.013,0.278,BAJO,sin señales inusuales
+SEGU0161684,carrier,2026-04-06 22:00:00,500.0,-18.0,-0.1,False,0.001,0.002,0.005,0.001,0.004,0.011,0.861,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +6.8 (habitual +1.7); presión de succión vs su base: -10% (habitual +0%); tendencia de la temperatura de control: -0.2 (habitual +0.0)
+SEGU1824971,carrier,2026-05-13 03:00:00,586.0,13.0,-0.1,False,0.001,0.004,0.01,0.001,0.004,0.013,0.724,BAJO,sin señales inusuales
+SEGU2176404,carrier,2026-06-29 10:00:00,606.0,-15.0,0.2,False,0.001,0.004,0.005,0.002,0.004,0.006,0.439,BAJO,sin señales inusuales
+SEGU3468360,carrier,2026-04-12 20:00:00,478.0,13.0,0.1,False,0.005,0.004,0.035,0.001,0.004,0.011,0.51,BAJO,sin señales inusuales
+SEGU3908496,carrier,2026-05-30 23:00:00,302.0,-18.0,0.44,False,0.001,0.004,0.01,0.004,0.006,0.013,0.704,BAJO,tendencia de la temperatura de control: +0.2 (habitual +0.0)
+SEGU3994874,carrier,2026-05-04 22:00:00,307.0,-18.0,-0.4,False,0.0,0.004,0.005,0.002,0.006,0.013,0.89,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +7.3 (habitual +1.7); presión de succión vs su base: -12% (habitual +0%); inestabilidad de temperatura (6 h): +0.3 (habitual +0.1)
+SEGU6384371,carrier,2026-08-21 06:00:00,665.0,-18.0,-0.1,False,0.001,0.004,0.005,0.001,0.004,0.011,0.659,BAJO,sin señales inusuales
+SEGU9437583,carrier,2026-06-30 06:00:00,539.0,0.0,-0.1,False,0.001,0.004,0.01,0.001,0.004,0.011,0.338,BAJO,sin señales inusuales
+TCLU3007305,carrier,2026-02-22 10:00:00,412.0,-18.0,4.5,False,0.001,0.004,0.005,0.001,0.006,0.011,0.494,BAJO,temperatura de control vs consigna (ahora): +4.5 (habitual +0.0)
+TCLU4734973,carrier,2026-03-09 17:00:00,337.0,-15.0,0.0,False,0.001,0.004,0.005,0.001,0.004,0.013,0.306,BAJO,sin señales inusuales
+TCLU5174390,carrier,2026-04-26 17:00:00,631.0,0.0,0.1,False,0.001,0.004,0.005,0.004,0.004,0.011,0.773,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +4.2 (habitual +1.7)
+TCLU5408138,carrier,2026-05-28 20:00:00,368.0,-15.0,-0.1,False,0.001,0.004,0.01,0.002,0.004,0.013,0.189,BAJO,sin señales inusuales
+TCLU5737196,carrier,2026-05-26 03:00:00,581.0,-18.0,0.0,False,0.001,0.004,0.005,0.001,0.004,0.011,0.365,BAJO,sin señales inusuales
+TCLU7463094,carrier,2026-02-07 19:00:00,635.0,3.0,-0.2,False,0.001,0.004,0.006,0.001,0.004,0.007,0.149,BAJO,sin señales inusuales
+TCLU8510544,carrier,2026-05-22 15:00:00,623.0,4.0,-0.1,False,0.001,0.004,0.005,0.004,0.004,0.011,0.359,BAJO,sin señales inusuales
+TGHU2830299,carrier,2026-07-02 04:00:00,662.0,2.0,-0.1,False,0.001,0.004,0.01,0.001,0.004,0.009,0.145,BAJO,sin señales inusuales
+TGHU3226920,carrier,2026-07-25 06:00:00,402.0,13.0,-0.2,False,0.001,0.004,0.005,0.001,0.004,0.006,0.745,BAJO,sin señales inusuales
+TGHU4975542,carrier,2026-04-01 06:00:00,314.0,2.0,0.0,False,0.005,0.004,0.048,0.002,0.005,0.013,0.006,BAJO,sin señales inusuales
+TGHU6480054,carrier,2026-02-27 13:00:00,508.0,5.0,-0.3,False,0.001,0.004,0.008,0.002,0.004,0.011,0.537,BAJO,sin señales inusuales
+TGHU7073407,carrier,2026-04-30 20:00:00,449.0,0.0,0.22,False,0.001,0.004,0.01,0.001,0.004,0.011,0.017,BAJO,sin señales inusuales
+TGHU9144881,carrier,2026-02-22 09:00:00,639.0,5.0,-0.3,False,0.001,0.004,0.01,0.004,0.006,0.013,0.834,BAJO,diferencia retorno-suministro de aire (promedio 6 h): -3.0 (habitual +1.7); presión de succión vs su base: -7% (habitual +0%)
+CMAU0296290,starcool,2026-02-05 00:00:00,630.0,-15.0,-0.2,False,0.001,0.004,0.005,0.004,0.005,0.013,0.689,BAJO,sin señales inusuales
+CMAU6883102,starcool,2026-09-10 19:00:00,399.0,-18.0,0.1,False,0.001,0.004,0.01,0.004,0.005,0.013,0.839,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +4.9 (habitual +1.7); presión de succión vs su base: -9% (habitual +0%)
+CMAU9740131,starcool,2026-09-16 20:00:00,536.0,-18.0,-0.15,False,0.001,0.002,0.005,0.001,0.004,0.006,0.319,BAJO,temperatura de control vs consigna (promedio 6 h): -0.3 (habitual +0.0)
+FCIU0761421,starcool,2026-05-14 19:00:00,299.0,0.0,0.0,False,0.001,0.002,0.01,0.009,0.005,0.013,0.85,BAJO,sin señales inusuales
+FCIU2811481,starcool,2026-07-29 22:00:00,286.0,2.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.013,0.098,BAJO,sin señales inusuales
+FCIU3735576,starcool,2026-07-15 13:00:00,390.0,-20.0,-0.1,False,0.001,0.004,0.005,0.001,0.004,0.013,0.845,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +5.6 (habitual +1.7)
+FCIU4467837,starcool,2026-07-18 19:00:00,306.0,0.0,-1.4,False,0.001,0.004,0.01,0.001,0.004,0.011,0.933,BAJO,temperatura de control vs consigna (promedio 6 h): -1.7 (habitual +0.0); temperatura de control vs consigna (ahora): -1.4 (habitual +0.0); diferencia retorno-suministro de aire (promedio 6 h): +6.5 (habitual +1.7)
+FCIU7228630,starcool,2026-05-28 16:00:00,307.0,3.0,-0.2,False,0.001,0.004,0.01,0.001,0.021,0.021,0.678,BAJO,sin señales inusuales
+FCIU7769759,starcool,2026-03-14 19:00:00,633.0,0.0,-0.1,False,0.001,0.002,0.01,0.001,0.004,0.009,0.693,BAJO,diferencia retorno-suministro de aire (promedio 6 h): +4.2 (habitual +1.7)
+FCIU8992392,starcool,2026-03-24 05:00:00,331.0,-18.0,0.0,False,0.0,0.004,0.005,0.001,0.004,0.011,0.55,BAJO,sin señales inusuales
+HLXU5663970,starcool,2026-02-12 11:00:00,467.0,0.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.007,0.129,BAJO,sin señales inusuales
+HLXU7630723,starcool,2026-09-06 04:00:00,389.0,0.0,-0.3,False,0.001,0.004,0.01,0.001,0.004,0.011,0.85,BAJO,temperatura de control vs consigna (promedio 6 h): -0.5 (habitual +0.0); diferencia retorno-suministro de aire (promedio 6 h): +5.9 (habitual +1.7)
+HLXU9141423,starcool,2026-05-09 14:00:00,551.0,5.0,-2.0,False,0.001,0.004,0.005,0.002,0.004,0.011,0.861,BAJO,temperatura de control vs consigna (promedio 6 h): -1.8 (habitual +0.0); temperatura de control vs consigna (ahora): -2.0 (habitual +0.0); diferencia retorno-suministro de aire (promedio 6 h): +5.8 (habitual +1.7)
+HLXU9263313,starcool,2026-07-06 08:00:00,638.0,5.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.011,0.669,BAJO,sin señales inusuales
+HLXU9272151,starcool,2026-05-24 05:00:00,449.0,8.0,-0.2,False,0.001,0.004,0.035,0.002,0.004,0.007,0.831,BAJO,inestabilidad de temperatura (6 h): +0.3 (habitual +0.1); temperatura de control vs consigna (promedio 6 h): +0.3 (habitual +0.0); presión de succión vs su base: +8% (habitual +0%)
+MRKU6728023,starcool,2026-03-28 06:00:00,523.0,2.0,-1.4,False,0.001,0.002,0.005,0.002,0.004,0.007,0.88,BAJO,temperatura de control vs consigna (promedio 6 h): -1.4 (habitual +0.0); temperatura de control vs consigna (ahora): -1.4 (habitual +0.0); diferencia retorno-suministro de aire (promedio 6 h): +5.4 (habitual +1.7)
+MRKU9694565,starcool,2026-05-24 21:00:00,599.0,13.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.011,0.356,BAJO,sin señales inusuales
+MSKU1440210,starcool,2026-01-24 20:00:00,391.0,13.0,0.1,False,0.001,0.004,0.01,0.001,0.004,0.011,0.585,BAJO,sin señales inusuales
+MSKU3296479,starcool,2026-07-13 11:00:00,434.0,-18.0,2.6,False,0.001,0.002,0.005,0.001,0.004,0.007,0.603,BAJO,temperatura de control vs consigna (ahora): +2.6 (habitual +0.0)
+MSKU3433458,starcool,2026-08-11 23:00:00,614.0,13.0,-0.05,False,0.001,0.002,0.005,0.001,0.004,0.006,0.554,BAJO,sin señales inusuales
+MSKU3686461,starcool,2026-04-26 19:00:00,395.0,5.0,-0.1,False,0.001,0.004,0.01,0.001,0.004,0.011,0.4,BAJO,sin señales inusuales
+MSKU7939911,starcool,2026-02-21 22:00:00,298.0,13.0,0.1,False,0.001,0.004,0.008,0.001,0.004,0.013,0.677,BAJO,sin señales inusuales
+MSKU8151842,starcool,2026-04-12 03:00:00,643.0,0.0,-0.2,False,0.001,0.004,0.005,0.001,0.004,0.011,0.852,BAJO,presión de succión vs su base: +41% (habitual +0%); frecuencia del compresor vs su base: +46% (habitual +2%); corriente del compresor vs su base: +31% (habitual +2%)
+MSKU8626362,starcool,2026-07-07 14:00:00,367.0,3.0,0.1,False,0.001,0.004,0.005,0.002,0.004,0.011,0.852,BAJO,presión de succión vs su base: +39% (habitual +0%); frecuencia del compresor vs su base: +47% (habitual +2%); corriente del compresor vs su base: +29% (habitual +2%)
+SEGU2418494,starcool,2026-08-28 19:00:00,636.0,0.0,0.1,False,0.001,0.004,0.008,0.002,0.004,0.011,0.085,BAJO,sin señales inusuales
+SEGU3167480,starcool,2026-02-18 06:00:00,662.0,13.0,-0.1,False,0.001,0.004,0.01,0.001,0.0,0.007,0.799,BAJO,sin señales inusuales
+SEGU5915787,starcool,2026-05-31 14:00:00,351.0,13.0,0.0,False,0.001,0.004,0.005,0.001,0.004,0.009,0.946,BAJO,presión de succión vs su base: +40% (habitual +0%); frecuencia del compresor vs su base: +85% (habitual +2%); corriente del compresor vs su base: +58% (habitual +2%)
+SEGU7400749,starcool,2026-02-23 09:00:00,504.0,-18.0,0.1,False,0.001,0.002,0.005,0.001,0.004,0.007,0.447,BAJO,sin señales inusuales
+TCLU3655890,starcool,2026-08-23 10:00:00,448.0,5.0,0.1,False,0.005,0.004,0.01,0.001,0.004,0.007,0.422,BAJO,sin señales inusuales
+TCLU5611016,starcool,2026-04-10 00:00:00,431.0,3.0,-0.2,False,0.001,0.004,0.01,0.001,0.004,0.007,0.229,BAJO,sin señales inusuales
+TCLU8741604,starcool,2026-09-06 22:00:00,407.0,2.0,0.15,False,0.001,0.004,0.008,0.001,0.004,0.011,0.896,BAJO,presión de succión vs su base: +38% (habitual +0%); frecuencia del compresor vs su base: +67% (habitual +2%); corriente del compresor vs su base: +45% (habitual +2%)
+TCLU9769720,starcool,2026-03-04 03:00:00,304.0,-18.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.011,0.433,BAJO,sin señales inusuales
+TGHU1943264,starcool,2026-05-12 21:00:00,487.0,13.0,0.3,False,0.001,0.004,0.01,0.001,0.004,0.009,0.872,BAJO,sin señales inusuales
+TGHU2439622,starcool,2026-03-30 01:00:00,324.0,-15.0,0.0,False,0.001,0.004,0.01,0.001,0.004,0.013,0.331,BAJO,sin señales inusuales
+TGHU3794730,starcool,2026-08-04 00:00:00,530.0,0.0,0.0,False,0.001,0.004,0.005,0.001,0.004,0.006,0.053,BAJO,sin señales inusuales
+TGHU7651465,starcool,2026-05-18 16:00:00,291.0,13.0,-0.15,False,0.001,0.004,0.005,0.001,0.004,0.011,0.565,BAJO,sin señales inusuales
+TGHU7908255,starcool,2026-03-28 17:00:00,549.0,5.0,0.0,False,0.001,0.004,0.005,0.001,0.004,0.006,0.408,BAJO,sin señales inusuales

@@ -1,0 +1,7 @@
+objetivo,filas,positivos,prevalencia,contenedores_con_positivos,auc_roc,precision_media,vigilar_precision,vigilar_sensibilidad,vigilar_proporcion_alertas,alerta_precision,alerta_sensibilidad,alerta_proporcion_alertas,episodios,episodios_avisados_antes,sensibilidad_episodios,anticipacion_mediana_h,tasa_de_alertas
+excursión ≤6 h,37335,323,0.009,20,0.941,0.844,0.874,0.839,0.008,0.874,0.839,0.008,29.0,29.0,1.0,4.0,0.008
+excursión ≤12 h,36843,463,0.013,20,0.872,0.731,0.859,0.721,0.011,0.898,0.706,0.01,26.0,26.0,1.0,5.0,0.011
+excursión ≤24 h,35881,691,0.019,20,0.832,0.595,0.584,0.577,0.019,0.948,0.476,0.01,23.0,22.0,0.957,3.5,0.019
+alarma ≤6 h,44292,1203,0.027,28,0.963,0.796,0.499,0.839,0.046,0.899,0.621,0.019,,,,,
+alarma ≤12 h,42252,741,0.018,26,0.876,0.312,0.262,0.683,0.046,0.773,0.069,0.002,,,,,
+alarma ≤24 h,40498,720,0.018,27,0.725,0.318,0.369,0.36,0.017,0.681,0.267,0.007,,,,,
