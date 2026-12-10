@@ -1,4 +1,6 @@
-# reefer-predict
+# Reefer Predictor
+
+**Reefer Predictor** es el nombre del software; el paquete de Python y el comando se llaman `reefer-predict`.
 
 Programa en Python que **lee los registros de datos (data logs) de contenedores refrigerados Carrier y StarCool** y usa aprendizaje automático para **anticipar fallas y temperaturas fuera de rango** en cada contenedor. Se usa de tres maneras, todas en **español e inglés** (español por defecto): una **interfaz web** (Hugging Face Space), la **línea de comandos** (`--lang en` para inglés) y un **cuaderno** de Jupyter / Colab.
 
@@ -58,7 +60,9 @@ pip install -e ".[web]"
 python app.py               # abre http://127.0.0.1:7860
 ```
 
-Tiene un selector **Español / English** que cambia toda la página, incluidos los gráficos y los motivos de cada alerta, sin volver a calcular. Encabezado con fotos de equipos Carrier y StarCool y tres pestañas:
+Tiene un selector **Español / English** que cambia toda la página, incluidos los gráficos y los motivos de cada alerta, sin volver a calcular. La página de inicio presenta el software: para qué sirve, cómo se ve el informe, cómo funciona (con las herramientas de aprendizaje automático que usa), qué equipos lee, el calor de Guayaquil, las formas de usarlo y lo que hay que saber antes de usarlo, con fotos de equipos Carrier y StarCool. Cuatro pestañas:
+
+- **Inicio:** esa presentación, con botones que llevan a la demo o a «Mis registros».
 
 - **Ejemplos del cuaderno:** los seis gráficos del cuaderno (en `docs/ejemplos/`), cada uno con su explicación. Las fotos y los gráficos se cargan desde este repositorio (`docs/img/` y `docs/ejemplos/`).
 
@@ -193,7 +197,8 @@ src/reefer_predict/
   i18n.py       textos en español e inglés
   cli.py        comando reefer-predict
 app.py          interfaz web (Gradio), español e inglés
-web_ui.py       estilos, encabezado con fotos y galería de la interfaz web
+web_home.py     página de inicio de la interfaz web (presentación del software, ES/EN)
+web_ui.py       estilos base y galería de ejemplos de la interfaz web
 web_gallery.py  explicación (ES/EN) de cada gráfico de ejemplo
 docs/           img/ (fotos de los equipos) y ejemplos/ (gráficos del cuaderno)
 space/          configuración del Hugging Face Space (README con metadatos, requirements)
@@ -214,7 +219,7 @@ Pruebas: `pytest` (tardan un par de minutos porque entrenan modelos con datos si
 
 ## English summary
 
-**reefer-predict** reads the data logs of **Carrier Transicold (DataCORDER)** and **StarCool (StarView)** reefer containers and uses machine learning (gradient-boosted trees, calibrated probabilities, validated by container) to anticipate **out-of-range temperatures** (next 6/12/24 h) and **equipment alarms**, with a LOW / MEDIUM / HIGH level and plain-language reasons. It includes heat features for hot ports such as Guayaquil.
+**Reefer Predictor** (Python package and command: `reefer-predict`) reads the data logs of **Carrier Transicold (DataCORDER)** and **StarCool (StarView)** reefer containers and uses machine learning (gradient-boosted trees, calibrated probabilities, validated by container) to anticipate **out-of-range temperatures** (next 6/12/24 h) and **equipment alarms**, with a LOW / MEDIUM / HIGH level and plain-language reasons. It includes heat features for hot ports such as Guayaquil.
 
 - **Web interface** (Spanish / English toggle): https://huggingface.co/spaces/eduardoceballos/REEFER — run locally with `pip install -e ".[web]" && python app.py`.
 - **Command line:** `reefer-predict --lang en simulate | inspect | train | score` (see *Inicio rápido* above; the Spanish docs apply as written).

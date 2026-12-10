@@ -127,7 +127,7 @@ def test_two_visitors_in_different_languages_do_not_mix(sim_dir):
 
 
 def test_web_presentation_has_both_languages_and_its_images():
-    """The header texts and every chart explanation exist in Spanish and English, and each chart file is in docs/."""
+    """The gallery texts and every chart explanation exist in Spanish and English, and each chart file is in docs/."""
     import web_gallery
     import web_ui
 
@@ -136,5 +136,35 @@ def test_web_presentation_has_both_languages_and_its_images():
         assert set(g["es"]) == set(g["en"]) == {"title", "what", "read", "example"}
         assert (Path(__file__).resolve().parent.parent / "docs" / "ejemplos" / g["file"]).is_file()
     for lang in ("es", "en"):
-        assert "REEFER" in web_ui.hero_html(lang)
         assert web_ui.gallery_html(lang).count('class="rf-card"') == len(web_gallery.GALERIA)
+
+
+def test_home_page_is_bilingual_and_named_reefer_predictor():
+    """The promotional home page has the same content in both languages, uses the product name and shows real report rows."""
+    import web_home
+
+    es, en = web_home.HOME["es"], web_home.HOME["en"]
+    assert set(es) == set(en)
+    for key in es:
+        assert type(es[key]) is type(en[key]), key
+        if isinstance(es[key], (list, tuple)):
+            assert len(es[key]) == len(en[key]), key
+    for lang in ("es", "en"):
+        hero, page, cta = web_home.hero_html(lang), web_home.home_html(lang), web_home.cta_html(lang)
+        assert "Reefer Predictor" in hero and "Reefer Predictor" in web_home.brandbar_html(lang)
+        assert page.count('class="rp-sec"') == 6 and page.count("<tr>") == len(web_home.HOME[lang]["rep_rows"]) + 1
+        assert page.count("<li><span class=\"rp-n\">") == len(web_home.HOME[lang]["how_steps"])
+        assert "<h2>" in cta
+    # rules inside @media are left unprefixed (Gradio adds its own prefix there); top-level rules are scoped
+    css = web_home.HOME_CSS
+    assert ".gradio-container .rp-hero {" in css
+    assert "  .rp-hero {grid-template-columns" in css
+
+
+def test_app_builds_with_home_tab_first():
+    """The web app builds and its first tab is the home page, followed by the notebook examples, the demo and the logs tab."""
+    import app
+
+    cfg = app.demo.get_config_file()
+    labels = [c["props"].get("label") for c in cfg["components"] if c["type"] == "tabitem"]
+    assert labels[:4] == ["🏠 Inicio", "📊 Ejemplos del cuaderno", "🧪 Demo con datos simulados", "📂 Mis registros"]

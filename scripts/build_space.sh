@@ -6,7 +6,7 @@ OUT="${1:-space_build}"
 rm -rf "$OUT"
 mkdir -p "$OUT/src/reefer_predict/readers"
 cp app.py "$OUT/app.py"
-cp web_ui.py web_gallery.py "$OUT/"
+cp web_ui.py web_gallery.py web_home.py "$OUT/"
 cp space/README.md "$OUT/README.md"
 cp space/requirements.txt "$OUT/requirements.txt"
 for f in __init__ alarms features i18n models pipeline plots schema simulate; do

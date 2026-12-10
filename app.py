@@ -1,4 +1,4 @@
-"""REEFER - web interface (Gradio), Spanish / English.
+"""Reefer Predictor - web interface (Gradio), Spanish / English.
 
 Run locally:   pip install -e ".[web]"  &&  python app.py
 Hugging Face:  this file is the Space's ``app.py`` (see ``scripts/build_space.sh``).
@@ -38,7 +38,8 @@ from reefer_predict.i18n import level_label, set_language, target_label  # noqa:
 from reefer_predict.pipeline import train  # noqa: E402
 from reefer_predict.plots import container_timeline_chart, fleet_risk_chart  # noqa: E402
 from reefer_predict.simulate import simulate_dataset  # noqa: E402
-from web_ui import CSS, GITHUB_URL, H, NOTEBOOK_URL, gallery_html, hero_html  # noqa: E402
+from web_home import FONTS_HEAD, HOME_CSS, brandbar_html, cta_html, hero_html, home_html  # noqa: E402
+from web_ui import CSS, GITHUB_URL, H, NOTEBOOK_URL, gallery_html  # noqa: E402
 
 # Limits that keep a small shared server healthy (the command line has none of them).
 MAX_FILES = 300
@@ -55,12 +56,15 @@ PLOT_LOCK = threading.Lock()  # pyplot keeps global state: draw one figure at a 
 # --------------------------------------------------------------------------------------- texts
 TEXT: dict[str, dict[str, str]] = {
     "es": {
-        "title": "# REEFER\n### Anticipa fallas y temperaturas fuera de rango en contenedores refrigerados (Carrier · StarCool)",
+        "title": "# Reefer Predictor\n### Anticipa fallas y temperaturas fuera de rango en contenedores refrigerados (Carrier · StarCool)",
         "notice": (
             "Herramienta de apoyo para priorizar inspecciones. **Fue probada solo con datos simulados**: con tus registros "
             "reales, mira primero la tabla de evaluación. Los archivos que subes se procesan en el servidor y se borran en "
             "aproximadamente una hora; si tus registros son confidenciales, usa la versión local (ver *Ayuda*)."
         ),
+        "tab_home": "🏠 Inicio",
+        "btn_go_demo": "Probar la demo",
+        "btn_go_logs": "Subir mis registros",
         "tab_examples": "📊 Ejemplos del cuaderno",
         "tab_demo": "🧪 Demo con datos simulados",
         "tab_logs": "📂 Mis registros",
@@ -160,7 +164,7 @@ TEXT: dict[str, dict[str, str]] = {
         "p_read": "Leyendo registros…",
         "p_train": "Entrenando el modelo (es la parte lenta)…",
         "p_score": "Evaluando contenedores…",
-        "footer": f"reefer-predict · [Código en GitHub]({GITHUB_URL}) · [Cuaderno en Colab]({NOTEBOOK_URL}) · Interfaz en español e inglés",
+        "footer": f"Reefer Predictor · [Código en GitHub]({GITHUB_URL}) · [Cuaderno en Colab]({NOTEBOOK_URL}) · Interfaz en español e inglés",
         "help": """
 **Cómo sacar los registros de cada equipo**
 
@@ -199,12 +203,15 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
 """,
     },
     "en": {
-        "title": "# REEFER\n### Anticipate failures and out-of-range temperatures in reefer containers (Carrier · StarCool)",
+        "title": "# Reefer Predictor\n### Anticipate failures and out-of-range temperatures in reefer containers (Carrier · StarCool)",
         "notice": (
             "A support tool for prioritising inspections. **It has only been tested on simulated data**: with your real "
             "logs, look at the evaluation table first. Files you upload are processed on the server and deleted after about "
             "an hour; if your logs are confidential, use the local version (see *Help*)."
         ),
+        "tab_home": "🏠 Home",
+        "btn_go_demo": "Try the demo",
+        "btn_go_logs": "Upload my logs",
         "tab_examples": "📊 Notebook examples",
         "tab_demo": "🧪 Demo with simulated data",
         "tab_logs": "📂 My logs",
@@ -303,7 +310,7 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
         "p_read": "Reading logs…",
         "p_train": "Training the model (the slow part)…",
         "p_score": "Scoring containers…",
-        "footer": f"reefer-predict · [Code on GitHub]({GITHUB_URL}) · [Notebook on Colab]({NOTEBOOK_URL}) · Interface in Spanish and English",
+        "footer": f"Reefer Predictor · [Code on GitHub]({GITHUB_URL}) · [Notebook on Colab]({NOTEBOOK_URL}) · Interface in Spanish and English",
         "help": """
 **How to get the logs out of each unit**
 
@@ -720,34 +727,49 @@ def render(lang, st, current_cid=None):
 
 
 # ------------------------------------------------------------------------------------- layout
-# (los estilos, el encabezado con fotos y la galería de ejemplos están en web_ui.py)
+# (la página de inicio está en web_home.py; los estilos base y la galería de ejemplos, en web_ui.py)
 
 
 def build_app() -> gr.Blocks:
     REG.clear()
     es = "es"
-    with gr.Blocks(title="REEFER · Carrier y StarCool", delete_cache=(1800, 3600)) as demo:
+    def go_buttons():
+        """Dos botones que llevan a la demo o a «Mis registros» (se usan arriba y abajo de la página de inicio)."""
+        with gr.Row():
+            b_demo = reg(gr.Button(T(es, "btn_go_demo"), variant="primary", elem_classes="rp-cta-btn"), value="btn_go_demo")
+            b_logs = reg(gr.Button(T(es, "btn_go_logs"), variant="secondary", elem_classes="rp-cta-btn"), value="btn_go_logs")
+        return b_demo, b_logs
+
+    with gr.Blocks(title="Reefer Predictor · Carrier y StarCool", delete_cache=(1800, 3600)) as demo:
         state = gr.State(None)
 
         with gr.Row():
             with gr.Column(scale=4):
-                pass
+                reg(gr.HTML(brandbar_html(es)), value=brandbar_html)
             with gr.Column(scale=1, min_width=220):
                 lang_radio = gr.Radio(
                     choices=[("Español", "es"), ("English", "en")], value="es",
                     label="Idioma / Language", elem_id="lang-box",
                 )
-        reg(gr.HTML(hero_html(es)), value=hero_html)
-        reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
 
-        with gr.Tabs():
-            with gr.Tab(T(es, "tab_examples")) as tab_examples:
+        with gr.Tabs(selected="home") as tabs:
+            with gr.Tab(T(es, "tab_home"), id="home") as tab_home:
+                reg(tab_home, label="tab_home")
+                reg(gr.HTML(hero_html(es)), value=hero_html)
+                demo_go_1, logs_go_1 = go_buttons()
+                reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
+                reg(gr.HTML(home_html(es)), value=home_html)
+                reg(gr.HTML(cta_html(es)), value=cta_html)
+                demo_go_2, logs_go_2 = go_buttons()
+
+            with gr.Tab(T(es, "tab_examples"), id="examples") as tab_examples:
                 reg(tab_examples, label="tab_examples")
                 reg(gr.Markdown(f"### {H[es]['gal_title']}"), value=lambda lang: f"### {H[lang]['gal_title']}")
                 reg(gr.HTML(gallery_html(es)), value=gallery_html)
 
-            with gr.Tab(T(es, "tab_demo")) as tab_demo:
+            with gr.Tab(T(es, "tab_demo"), id="demo") as tab_demo:
                 reg(tab_demo, label="tab_demo")
+                reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
                 reg(gr.Markdown(T(es, "demo_intro")), value="demo_intro")
                 with gr.Row():
                     n_sl = reg(gr.Slider(12, 120, value=40, step=4, label=T(es, "n_label"), info=T(es, "n_info")),
@@ -757,8 +779,9 @@ def build_app() -> gr.Blocks:
                                   label="clim_label", choices=climate_choices)
                 demo_btn = reg(gr.Button(T(es, "demo_btn"), variant="primary"), value="demo_btn")
 
-            with gr.Tab(T(es, "tab_logs")) as tab_logs:
+            with gr.Tab(T(es, "tab_logs"), id="logs") as tab_logs:
                 reg(tab_logs, label="tab_logs")
+                reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
                 reg(gr.Markdown(T(es, "logs_intro")), value="logs_intro")
                 files_in = reg(
                     gr.File(label=T(es, "files_label"), file_count="multiple",
@@ -831,6 +854,13 @@ def build_app() -> gr.Blocks:
         ).then(render, inputs=[lang_radio, state], outputs=result_outputs)
         cont_dd.input(timeline_image, inputs=[lang_radio, state, cont_dd], outputs=tl_img, show_progress="minimal")
 
+        # los botones de la página de inicio saltan a la pestaña elegida
+        to_top = "() => { window.scrollTo({top: 0, behavior: 'smooth'}); }"
+        for btn in (demo_go_1, demo_go_2):
+            btn.click(lambda: gr.Tabs(selected="demo"), None, tabs, show_progress="hidden").then(None, None, None, js=to_top)
+        for btn in (logs_go_1, logs_go_2):
+            btn.click(lambda: gr.Tabs(selected="logs"), None, tabs, show_progress="hidden").then(None, None, None, js=to_top)
+
     demo.queue(max_size=8)
     return demo
 
@@ -839,7 +869,13 @@ demo = build_app()
 
 if __name__ == "__main__":
     THEME = gr.themes.Soft(
-        primary_hue="blue", secondary_hue="teal", neutral_hue="slate", text_size="lg", radius_size="lg",
-        font=["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
+        primary_hue="cyan", secondary_hue="orange", neutral_hue="slate", text_size="lg", radius_size="md",
+        font=["Barlow", "ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
+    ).set(
+        button_primary_background_fill="#0f1f2b", button_primary_background_fill_hover="#16323f",
+        button_primary_text_color="#ffffff",
+        button_primary_background_fill_dark="#14a3c7", button_primary_background_fill_hover_dark="#1fb6dc",
+        button_primary_text_color_dark="#04202a",
+        block_label_text_color="#0b5f78",
     )
-    demo.launch(theme=THEME, css=CSS, max_file_size="40mb", ssr_mode=False)
+    demo.launch(theme=THEME, css=CSS + HOME_CSS, head=FONTS_HEAD, max_file_size="40mb", ssr_mode=False)
