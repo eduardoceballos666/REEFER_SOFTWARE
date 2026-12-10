@@ -187,6 +187,14 @@ _RAW_CSS = """
 .rp-vz p {margin: 0; font-size: 1.06rem; line-height: 1.6;}
 .rp-vz .rp-eg {padding: 12px 16px; border-radius: 12px; background: rgba(20, 163, 199, .13); border-left: 5px solid #14a3c7;}
 
+/* cómo se extraen los registros */
+.rp-ex {display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 250px) minmax(0, 1fr); gap: 20px 28px; align-items: start; margin-top: 16px;}
+.rp-ex figure {margin: 0 !important; padding: 0 !important; min-width: 0;}
+.rp-ex img {display: block; width: 100%; height: auto; max-width: 100%; margin: 0; border-radius: 14px; border: 1px solid var(--border-color-primary); background: #16323f;}
+.rp-ex figcaption {margin: 8px 0 0 !important; padding: 0 !important; font-size: .98rem !important; line-height: 1.45 !important; color: var(--body-text-color) !important;}
+.rp-ex-txt {min-width: 0;}
+.rp-ex-txt .rp-steps {margin-top: 0;}
+
 /* calor */
 .rp-band {margin: 8px 0; border-radius: 20px; color: #fff; padding: 38px 42px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 34px; align-items: center;
     background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 3px, transparent 3px 28px), linear-gradient(135deg, #0f1f2b 0%, #3a2418 100%);}
@@ -249,6 +257,8 @@ _RAW_CSS = """
   .rp-sec {grid-template-columns: minmax(0, 1fr); padding: 32px 2px 30px;}
   .rp-flowsec h2, .rp-sec h2 {font-size: 2.1rem !important;}
   .rp-qa, .rp-brands, .rp-ml, .rp-ml.rp-four, .rp-out, .rp-vz, .rp-fleet, .rp-nowadd, .rp-band {grid-template-columns: minmax(0, 1fr);}
+  .rp-ex {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;}
+  .rp-ex-txt {grid-column: 1 / -1;}
   .rp-id {font-size: 1.55rem;}
   .rp-band {padding: 28px 24px;}
   .rp-end {padding: 28px 22px;}
@@ -358,6 +368,21 @@ HOME = {
                       "A las 07:00 el error supera 2 °C por primera vez; a las 08:00 se repite y recién entonces cuenta como excursión, porque "
                       "debe durar dos lecturas seguidas. Seis horas antes, a las 02:00, el riesgo ya era de 68 %: ninguna señal por sí sola "
                       "se veía fuera de lo normal, pero el modelo reaccionó a pequeños cambios en varias a la vez.",
+        # cómo se extraen los registros
+        "ex_h": "Cómo se extraen los registros",
+        "ex_p": "El software no se conecta al contenedor: parte del registro que el controlador guarda durante el viaje y que se baja con un dispositivo de descarga. En los equipos Carrier se hace así.",
+        "ex_figs": [
+            ("descarga_modulo.jpg", 480, 744, "El módulo de descarga se conecta al controlador de la unidad Carrier.",
+             "Módulo de descarga naranja conectado al controlador dentro de una unidad Carrier"),
+            ("descarga_lector.jpg", 499, 786, "Lector portátil URA, con pantalla y botones de flechas, para bajar el registro.",
+             "Lector portátil naranja con pantalla y botones de flechas, frente a una unidad Carrier"),
+        ],
+        "ex_steps": [
+            ("Se conecta el dispositivo", "Un dispositivo de descarga se conecta al controlador de la unidad Carrier. Puede ser un módulo, como el de la primera foto, o un lector portátil, como el de la segunda."),
+            ("Se baja el registro", "El controlador entrega el registro que guardó durante el viaje: lecturas de temperatura, corriente y presiones, más las alarmas y eventos."),
+            ("Pasa al software", "Ese registro se pasa a un reporte de texto o CSV, que es lo que lee el software. Desde ahí todo el análisis es automático."),
+        ],
+        "ex_note": "Capturas de un video de capacitación sobre cómo descargar el registro de una unidad Carrier; los rótulos en inglés son del video original.",
         # cómo funciona
         "how_h": "Cómo trabaja con esos datos",
         "how_steps": [
@@ -582,6 +607,20 @@ HOME = {
                       "At 07:00 the error exceeds 2 °C for the first time; at 08:00 it repeats and only then counts as an excursion, because "
                       "it has to last two readings in a row. Six hours earlier, at 02:00, the risk was already 68 %: no single signal "
                       "looked unusual, but the model reacted to small changes in several of them at once.",
+        "ex_h": "How the logs are extracted",
+        "ex_p": "The software does not connect to the container: it starts from the log the controller keeps during the trip, which is downloaded with a download device. On Carrier units it is done like this.",
+        "ex_figs": [
+            ("descarga_modulo.jpg", 480, 744, "The download module connects to the Carrier unit's controller.",
+             "Orange download module connected to the controller inside a Carrier unit"),
+            ("descarga_lector.jpg", 499, 786, "URA handheld reader, with a screen and arrow buttons, used to download the log.",
+             "Orange handheld reader with a screen and arrow buttons, in front of a Carrier unit"),
+        ],
+        "ex_steps": [
+            ("The device is connected", "A download device is connected to the Carrier unit's controller. It can be a module, as in the first photo, or a handheld reader, as in the second."),
+            ("The log is downloaded", "The controller hands over the log it kept during the trip: temperature, current and pressure readings, plus the alarms and events."),
+            ("It goes into the software", "That log is turned into a text or CSV report, which is what the software reads. From there on, the whole analysis is automatic."),
+        ],
+        "ex_note": "Screenshots from a training video on downloading the log of a Carrier unit; the English captions come from the original video.",
         "how_h": "How it works with that data",
         "how_steps": [
             ("Lines up the time",
@@ -804,6 +843,16 @@ def home_html(lang: str) -> str:
                    state=_TRACE_STATE, state_col=5)
     events = "".join(f"<li><b>{esc(t)}</b><span>{esc(e)}</span></li>" for t, e in h["events"])
 
+    # ---- cómo se extraen los registros
+    ex_figs = "".join(
+        f'<figure><img src="{RAW}/img/{file}" alt="{esc(alt)}" width="{w}" height="{ht}" loading="lazy"><figcaption>{esc(cap)}</figcaption></figure>'
+        for file, w, ht, cap, alt in h["ex_figs"]
+    )
+    ex_steps = "".join(
+        f'<li><span class="rp-n">{i}</span><div><h3>{esc(t)}</h3><p>{esc(p)}</p></div></li>'
+        for i, (t, p) in enumerate(h["ex_steps"], start=1)
+    )
+
     # ---- cómo funciona
     steps = "".join(
         f'<li><span class="rp-n">{i}</span><div><h3>{esc(t)}</h3><p>{esc(p)}</p></div></li>'
@@ -863,6 +912,9 @@ def home_html(lang: str) -> str:
         f'<ul class="rp-legend">{legend}</ul>{trace}'
         f'<p class="rp-subh">{esc(h["events_h"])}</p><ul class="rp-events">{events}</ul>'
         f'<p style="margin-top:14px">{esc(h["trace_note"])}</p></div></section>'
+        f'<section class="rp-sec rp-wide"><h2>{esc(h["ex_h"])}</h2><div class="rp-body"><p>{esc(h["ex_p"])}</p>'
+        f'<div class="rp-ex">{ex_figs}<div class="rp-ex-txt"><ol class="rp-steps">{ex_steps}</ol></div></div>'
+        f'<p class="rp-small" style="margin-top:12px">{esc(h["ex_note"])}</p></div></section>'
         f'<section class="rp-sec"><h2>{esc(h["how_h"])}</h2><div class="rp-body"><ol class="rp-steps">{steps}</ol></div></section>'
         f'<section class="rp-sec rp-wide"><h2>{esc(h["ml_h"])}</h2><div class="rp-body"><p>{esc(h["ml_p"])}</p>'
         f'<p class="rp-subh">{esc(h["ml_used_h"])}</p><div class="rp-ml">{used}</div>'

@@ -156,8 +156,11 @@ def test_home_page_is_bilingual_and_named_reefer_predictor():
         hero, page = web_home.hero_html(lang), web_home.home_html(lang)
         assert "Reefer Predictor" in hero and "Reefer Predictor" in web_home.brandbar_html(lang)
         assert hero.count('class="rp-tile ') == 4 and web_home.FOTOS["carrier"] in hero and web_home.FOTOS["starcool"] in hero
-        assert page.count('<section class="rp-sec') == 9
-        assert page.count("<li><span class=\"rp-n\">") == len(web_home.HOME[lang]["how_steps"])
+        assert page.count('<section class="rp-sec') == 10
+        assert page.count("<li><span class=\"rp-n\">") == len(web_home.HOME[lang]["how_steps"]) + len(web_home.HOME[lang]["ex_steps"])
+        assert page.count("<figure><img") == len(web_home.HOME[lang]["ex_figs"]) == 2
+        for g in web_home.HOME[lang]["ex_figs"]:
+            assert (root / "docs" / "img" / g[0]).is_file()
         assert page.count('class="rp-mc"') == len(web_home.HOME[lang]["ml_used"])
         assert page.count('class="rp-mc rp-opt"') == len(web_home.HOME[lang]["ml_opt"])
         assert page.count('class="rp-viz"') == len(web_home.HOME[lang]["viz"])
