@@ -60,9 +60,9 @@ pip install -e ".[web]"
 python app.py               # abre http://127.0.0.1:7860
 ```
 
-Tiene un selector **Español / English** que cambia toda la página, incluidos los gráficos y los motivos de cada alerta, sin volver a calcular. La página de inicio presenta el software: para qué sirve, cómo se ve el informe, cómo funciona (con las herramientas de aprendizaje automático que usa), qué equipos lee, el calor de Guayaquil, las formas de usarlo y lo que hay que saber antes de usarlo, con fotos de equipos Carrier y StarCool. Cuatro pestañas:
+Tiene un selector **Español / English** que cambia toda la página, incluidos los gráficos y los motivos de cada alerta, sin volver a calcular. La página de inicio presenta el software con un collage de fotos de equipos Carrier y StarCool y explica, sin enlaces a archivos del repositorio, para qué sirve, qué datos recibe (con un viaje de ejemplo hora a hora), cómo los convierte en señales y probabilidades, los modelos de aprendizaje automático que usa hoy y los que se podrían sumar, los gráficos que produce y cómo leerlos, el desempeño medido en la simulación, el calor de Guayaquil y los límites del software. También describe la idea de usarlo como base de datos virtual de toda la flota (los contenedores más viejos y los que más fallarían), indicando qué hace hoy y qué se agregaría. Cuatro pestañas:
 
-- **Inicio:** esa presentación, con botones que llevan a la demo o a «Mis registros».
+- **Inicio:** esa presentación; no pide nada al visitante.
 
 - **Ejemplos del cuaderno:** los seis gráficos del cuaderno (en `docs/ejemplos/`), cada uno con su explicación. Las fotos y los gráficos se cargan desde este repositorio (`docs/img/` y `docs/ejemplos/`).
 

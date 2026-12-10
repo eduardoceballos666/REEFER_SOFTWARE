@@ -1,21 +1,16 @@
 """Reefer Predictor - estilos base y galería de ejemplos de la web, ES / EN.
 
-La página de inicio (encabezado, para qué sirve, cómo funciona) está en ``web_home.py``; la lógica de análisis, en ``app.py``.
+La página de inicio (collage, modelos, cómo funciona) está en ``web_home.py``; la lógica de análisis, en ``app.py``.
 Este módulo solo contiene texto, HTML y CSS. Las imágenes (fotos de los equipos y gráficos del cuaderno) se leen del
 repositorio de GitHub, de modo que el Space no tiene que guardar archivos binarios; si no se pueden cargar, la página
-sigue funcionando con texto.
+sigue funcionando con texto. Ninguna parte de la interfaz enlaza a archivos del repositorio.
 """
 from __future__ import annotations
 
 import os
 from html import escape
 
-GITHUB_URL = "https://github.com/eduardoceballos666/REEFER_SOFTWARE"
 RAW = os.environ.get("REEFER_ASSET_BASE", "https://raw.githubusercontent.com/eduardoceballos666/REEFER_SOFTWARE/main/docs")
-NOTEBOOK_URL = (
-    "https://colab.research.google.com/github/eduardoceballos666/REEFER_SOFTWARE/blob/main/"
-    "notebooks/prediccion_de_fallas_reefers_colab.ipynb"
-)
 
 FOTOS = {
     "carrier": f"{RAW}/img/carrier_naturaline.jpg",
@@ -53,26 +48,21 @@ button.primary {font-size: 1.15rem !important; font-weight: 800 !important; padd
 .rf-card p {margin: 0; font-size: 1.12rem; line-height: 1.65; color: var(--body-text-color);}
 .rf-card .rf-ex {margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(20, 163, 199, .13);
     border-left: 5px solid #14a3c7; font-size: 1.08rem; line-height: 1.6; color: var(--body-text-color);}
-.rf-card a.rf-open {display: inline-block; margin-top: 12px; font-weight: 700; color: #0b6f8a;}
 """
 
 # ----------------------------------------------------------------------------------------- textos
 H = {
     "es": {
         "gal_title": "Ejemplos reales del cuaderno",
-        "gal_intro": "Estos son los gráficos que produce el cuaderno de Python al analizar una flota simulada de 80 viajes con "
-                     "clima de Guayaquil. Cada uno trae su explicación. Con tus propios registros obtienes los mismos "
-                     "gráficos en la pestaña «Mis registros».",
-        "what": "Qué muestra", "read": "Cómo leerlo", "example": "En este ejemplo", "open": "Abrir imagen completa ↗",
-        "nb_link": "Abrir el cuaderno completo en Colab",
+        "gal_intro": "Estos son los gráficos que produce el software al analizar una flota simulada de 80 viajes con clima de "
+                     "Guayaquil. Cada uno trae su explicación. Con registros reales produce los mismos gráficos.",
+        "what": "Qué muestra", "read": "Cómo leerlo", "example": "En este ejemplo",
     },
     "en": {
         "gal_title": "Real examples from the notebook",
-        "gal_intro": "These are the charts the Python notebook produces when it analyses a simulated fleet of 80 trips with a "
-                     "Guayaquil climate. Each one comes with its explanation. With your own logs you get the same charts "
-                     "in the “My logs” tab.",
-        "what": "What it shows", "read": "How to read it", "example": "In this example", "open": "Open full image ↗",
-        "nb_link": "Open the full notebook in Colab",
+        "gal_intro": "These are the charts the software produces when it analyses a simulated fleet of 80 trips with a Guayaquil "
+                     "climate. Each one comes with its explanation. With real logs it produces the same charts.",
+        "what": "What it shows", "read": "How to read it", "example": "In this example",
     },
 }
 
@@ -88,16 +78,14 @@ def gallery_html(lang: str) -> str:
     for i, g in enumerate(GALERIA, start=1):
         url = f"{RAW}/ejemplos/{g['file']}"
         cards.append(
-            f'<div class="rf-card"><div class="rf-img"><a href="{url}" target="_blank" rel="noopener">'
-            f'<img src="{url}" alt="{escape(g[lang]["title"])}" loading="lazy"></a></div>'
+            f'<div class="rf-card"><div class="rf-img">'
+            f'<img src="{url}" alt="{escape(g[lang]["title"])}" loading="lazy"></div>'
             f'<div class="rf-body"><h3><span class="rf-num">{i}</span>{escape(g[lang]["title"])}</h3>'
             f'<div class="rf-k">{escape(h["what"])}</div><p>{g[lang]["what"]}</p>'
             f'<div class="rf-k">{escape(h["read"])}</div><p>{g[lang]["read"]}</p>'
-            f'<div class="rf-ex"><b>{escape(h["example"])}:</b> {g[lang]["example"]}</div>'
-            f'<a class="rf-open" href="{url}" target="_blank" rel="noopener">{escape(h["open"])}</a></div></div>'
+            f'<div class="rf-ex"><b>{escape(h["example"])}:</b> {g[lang]["example"]}</div></div></div>'
         )
     return (
-        f'<p class="rf-intro">{escape(h["gal_intro"])} '
-        f'<a href="{NOTEBOOK_URL}" target="_blank" rel="noopener"><b>{escape(h["nb_link"])}</b></a></p>'
+        f'<p class="rf-intro">{escape(h["gal_intro"])}</p>'
         f'<div class="rf-gal">{"".join(cards)}</div>'
     )

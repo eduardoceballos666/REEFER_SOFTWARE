@@ -38,8 +38,8 @@ from reefer_predict.i18n import level_label, set_language, target_label  # noqa:
 from reefer_predict.pipeline import train  # noqa: E402
 from reefer_predict.plots import container_timeline_chart, fleet_risk_chart  # noqa: E402
 from reefer_predict.simulate import simulate_dataset  # noqa: E402
-from web_home import FONTS_HEAD, HOME_CSS, brandbar_html, cta_html, hero_html, home_html  # noqa: E402
-from web_ui import CSS, GITHUB_URL, H, NOTEBOOK_URL, gallery_html  # noqa: E402
+from web_home import FONTS_HEAD, HOME_CSS, brandbar_html, hero_html, home_html  # noqa: E402
+from web_ui import CSS, H, gallery_html  # noqa: E402
 
 # Limits that keep a small shared server healthy (the command line has none of them).
 MAX_FILES = 300
@@ -63,8 +63,6 @@ TEXT: dict[str, dict[str, str]] = {
             "aproximadamente una hora; si tus registros son confidenciales, usa la versión local (ver *Ayuda*)."
         ),
         "tab_home": "🏠 Inicio",
-        "btn_go_demo": "Probar la demo",
-        "btn_go_logs": "Subir mis registros",
         "tab_examples": "📊 Ejemplos del cuaderno",
         "tab_demo": "🧪 Demo con datos simulados",
         "tab_logs": "📂 Mis registros",
@@ -164,7 +162,7 @@ TEXT: dict[str, dict[str, str]] = {
         "p_read": "Leyendo registros…",
         "p_train": "Entrenando el modelo (es la parte lenta)…",
         "p_score": "Evaluando contenedores…",
-        "footer": f"Reefer Predictor · [Código en GitHub]({GITHUB_URL}) · [Cuaderno en Colab]({NOTEBOOK_URL}) · Interfaz en español e inglés",
+        "footer": "Reefer Predictor · Interfaz en español e inglés",
         "help": """
 **Cómo sacar los registros de cada equipo**
 
@@ -197,7 +195,7 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
 - Este servidor es compartido y pequeño: máximo """
         f"{MAX_CONTAINERS} contenedores y {MAX_FILES} archivos por análisis. Tus archivos se borran en cerca de una hora y el "
         """modelo no se guarda en el servidor.
-- Si tus registros son confidenciales, ejecuta la herramienta en tu computadora (instrucciones en el repositorio de GitHub).
+- Si tus registros son confidenciales, ejecuta la herramienta en tu propia computadora.
 - El archivo `.joblib` descargable sirve para usarlo con la línea de comandos en tu propia computadora. Nunca abras
   archivos `.joblib` de terceros: pueden ejecutar código.
 """,
@@ -210,8 +208,6 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
             "an hour; if your logs are confidential, use the local version (see *Help*)."
         ),
         "tab_home": "🏠 Home",
-        "btn_go_demo": "Try the demo",
-        "btn_go_logs": "Upload my logs",
         "tab_examples": "📊 Notebook examples",
         "tab_demo": "🧪 Demo with simulated data",
         "tab_logs": "📂 My logs",
@@ -310,7 +306,7 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
         "p_read": "Reading logs…",
         "p_train": "Training the model (the slow part)…",
         "p_score": "Scoring containers…",
-        "footer": f"Reefer Predictor · [Code on GitHub]({GITHUB_URL}) · [Notebook on Colab]({NOTEBOOK_URL}) · Interface in Spanish and English",
+        "footer": "Reefer Predictor · Interface in Spanish and English",
         "help": """
 **How to get the logs out of each unit**
 
@@ -342,7 +338,7 @@ names: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`, `cu
 - This server is small and shared: at most """
         f"{MAX_CONTAINERS} containers and {MAX_FILES} files per run. Your files are deleted in about an hour and the model "
         """is not kept on the server.
-- If your logs are confidential, run the tool on your own computer (instructions in the GitHub repository).
+- If your logs are confidential, run the tool on your own computer.
 - The downloadable `.joblib` file is meant for the command line on your own computer. Never open `.joblib` files
   from third parties: they can run code.
 """,
@@ -733,12 +729,6 @@ def render(lang, st, current_cid=None):
 def build_app() -> gr.Blocks:
     REG.clear()
     es = "es"
-    def go_buttons():
-        """Dos botones que llevan a la demo o a «Mis registros» (se usan arriba y abajo de la página de inicio)."""
-        with gr.Row():
-            b_demo = reg(gr.Button(T(es, "btn_go_demo"), variant="primary", elem_classes="rp-cta-btn"), value="btn_go_demo")
-            b_logs = reg(gr.Button(T(es, "btn_go_logs"), variant="secondary", elem_classes="rp-cta-btn"), value="btn_go_logs")
-        return b_demo, b_logs
 
     with gr.Blocks(title="Reefer Predictor · Carrier y StarCool", delete_cache=(1800, 3600)) as demo:
         state = gr.State(None)
@@ -752,15 +742,11 @@ def build_app() -> gr.Blocks:
                     label="Idioma / Language", elem_id="lang-box",
                 )
 
-        with gr.Tabs(selected="home") as tabs:
+        with gr.Tabs():
             with gr.Tab(T(es, "tab_home"), id="home") as tab_home:
                 reg(tab_home, label="tab_home")
                 reg(gr.HTML(hero_html(es)), value=hero_html)
-                demo_go_1, logs_go_1 = go_buttons()
-                reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
                 reg(gr.HTML(home_html(es)), value=home_html)
-                reg(gr.HTML(cta_html(es)), value=cta_html)
-                demo_go_2, logs_go_2 = go_buttons()
 
             with gr.Tab(T(es, "tab_examples"), id="examples") as tab_examples:
                 reg(tab_examples, label="tab_examples")
@@ -809,6 +795,9 @@ def build_app() -> gr.Blocks:
                                 file_types=[".csv", ".txt", ".tsv", ".log", ".zip"]),
                         label="new_files_label")
                 analyze_btn = reg(gr.Button(T(es, "analyze_btn"), variant="primary"), value="analyze_btn")
+                with gr.Accordion(T(es, "help_label"), open=False) as help_acc:
+                    reg(help_acc, label="help_label")
+                    reg(gr.Markdown(TEXT[es]["help"]), value="help")
 
         status_md = gr.Markdown("")
         with gr.Column(visible=False) as results:
@@ -829,9 +818,6 @@ def build_app() -> gr.Blocks:
                 dl_eval = gr.DownloadButton(T(es, "dl_eval"))
                 dl_model = gr.DownloadButton(T(es, "dl_model"))
 
-        with gr.Accordion(T(es, "help_label"), open=False) as help_acc:
-            reg(help_acc, label="help_label")
-            reg(gr.Markdown(TEXT[es]["help"]), value="help")
         reg(gr.Markdown(T(es, "footer"), elem_id="footer"), value="footer")
 
         result_outputs = [status_md, results, eval_note, eval_df, fleet_img, table_df, cont_dd, tl_img,
@@ -853,13 +839,6 @@ def build_app() -> gr.Blocks:
             outputs=state, concurrency_id="heavy", concurrency_limit=1,
         ).then(render, inputs=[lang_radio, state], outputs=result_outputs)
         cont_dd.input(timeline_image, inputs=[lang_radio, state, cont_dd], outputs=tl_img, show_progress="minimal")
-
-        # los botones de la página de inicio saltan a la pestaña elegida
-        to_top = "() => { window.scrollTo({top: 0, behavior: 'smooth'}); }"
-        for btn in (demo_go_1, demo_go_2):
-            btn.click(lambda: gr.Tabs(selected="demo"), None, tabs, show_progress="hidden").then(None, None, None, js=to_top)
-        for btn in (logs_go_1, logs_go_2):
-            btn.click(lambda: gr.Tabs(selected="logs"), None, tabs, show_progress="hidden").then(None, None, None, js=to_top)
 
     demo.queue(max_size=8)
     return demo

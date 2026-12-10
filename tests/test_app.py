@@ -136,13 +136,16 @@ def test_web_presentation_has_both_languages_and_its_images():
         assert set(g["es"]) == set(g["en"]) == {"title", "what", "read", "example"}
         assert (Path(__file__).resolve().parent.parent / "docs" / "ejemplos" / g["file"]).is_file()
     for lang in ("es", "en"):
-        assert web_ui.gallery_html(lang).count('class="rf-card"') == len(web_gallery.GALERIA)
+        html = web_ui.gallery_html(lang)
+        assert html.count('class="rf-card"') == len(web_gallery.GALERIA)
+        assert "<a " not in html  # the gallery does not link to any file
 
 
 def test_home_page_is_bilingual_and_named_reefer_predictor():
-    """The promotional home page has the same content in both languages, uses the product name and shows real report rows."""
+    """The home page has the same content in both languages, uses the product name, shows real rows and links to nothing."""
     import web_home
 
+    root = Path(__file__).resolve().parent.parent
     es, en = web_home.HOME["es"], web_home.HOME["en"]
     assert set(es) == set(en)
     for key in es:
@@ -150,21 +153,31 @@ def test_home_page_is_bilingual_and_named_reefer_predictor():
         if isinstance(es[key], (list, tuple)):
             assert len(es[key]) == len(en[key]), key
     for lang in ("es", "en"):
-        hero, page, cta = web_home.hero_html(lang), web_home.home_html(lang), web_home.cta_html(lang)
+        hero, page = web_home.hero_html(lang), web_home.home_html(lang)
         assert "Reefer Predictor" in hero and "Reefer Predictor" in web_home.brandbar_html(lang)
-        assert page.count('class="rp-sec"') == 6 and page.count("<tr>") == len(web_home.HOME[lang]["rep_rows"]) + 1
+        assert hero.count('class="rp-tile ') == 4 and web_home.FOTOS["carrier"] in hero and web_home.FOTOS["starcool"] in hero
+        assert page.count('<section class="rp-sec') == 9
         assert page.count("<li><span class=\"rp-n\">") == len(web_home.HOME[lang]["how_steps"])
-        assert "<h2>" in cta
+        assert page.count('class="rp-mc"') == len(web_home.HOME[lang]["ml_used"])
+        assert page.count('class="rp-mc rp-opt"') == len(web_home.HOME[lang]["ml_opt"])
+        assert page.count('class="rp-viz"') == len(web_home.HOME[lang]["viz"])
+        for g in web_home.HOME[lang]["viz"]:
+            assert (root / "docs" / "ejemplos" / g[0]).is_file()
+        assert "<a " not in hero + page and "github.com" not in hero + page and "colab" not in (hero + page).lower()
     # rules inside @media are left unprefixed (Gradio adds its own prefix there); top-level rules are scoped
     css = web_home.HOME_CSS
-    assert ".gradio-container .rp-hero {" in css
-    assert "  .rp-hero {grid-template-columns" in css
+    assert ".gradio-container .rp-top {" in css
+    assert "  .rp-top {grid-template-columns" in css
 
 
-def test_app_builds_with_home_tab_first():
-    """The web app builds and its first tab is the home page, followed by the notebook examples, the demo and the logs tab."""
+def test_app_builds_with_home_tab_first_and_without_github_links():
+    """The web app builds, its first tab is the home page, and no component links to GitHub or Colab."""
     import app
 
     cfg = app.demo.get_config_file()
     labels = [c["props"].get("label") for c in cfg["components"] if c["type"] == "tabitem"]
     assert labels[:4] == ["🏠 Inicio", "📊 Ejemplos del cuaderno", "🧪 Demo con datos simulados", "📂 Mis registros"]
+    text = " ".join(str(c["props"].get("value", "")) for c in cfg["components"])
+    assert "github.com" not in text and "colab.research" not in text
+    for lang in ("es", "en"):
+        assert "github.com" not in app.TEXT[lang]["footer"]
