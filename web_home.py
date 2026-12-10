@@ -280,7 +280,8 @@ HOME_CSS = ROOT_VARS + _scope(_RAW_CSS)
 LEVEL = {"es": {"HIGH": "ALTO", "MEDIUM": "MEDIO", "LOW": "BAJO"}, "en": {"HIGH": "HIGH", "MEDIUM": "MEDIUM", "LOW": "LOW"}}
 
 # Tamaño en píxeles de cada gráfico (para reservar su espacio mientras carga)
-_IMG = {"1_ranking_flota.png": (2020, 1752), "2_linea_de_tiempo.png": (1780, 1600), "3_niveles_y_anomalia.png": (2495, 980)}
+_IMG = {"1_ranking_flota.png": (2020, 1752), "2_linea_de_tiempo.png": (1780, 1600), "3_niveles_y_anomalia.png": (2495, 980),
+        "5_anomalia_vs_horas.png": (1696, 1110)}
 
 # Estado de cada fila de la tabla horaria (igual en los dos idiomas): normal / sin confirmar / excursión
 _TRACE_STATE = ["", "", "", "rp-warn", "rp-bad"]
@@ -441,7 +442,7 @@ HOME = {
         "rep_note": "Filas reales de una corrida con 80 viajes simulados de clima Guayaquil; los motivos se muestran abreviados. El guion (—) en la alarma indica que ya hubo una alarma en ese plazo, así que no hay una «nueva» que predecir.",
         # gráficos
         "viz_h": "Los gráficos que produce",
-        "viz_p": "Los tres gráficos principales de esa misma corrida. Cada uno muestra cómo el software convierte los datos en una decisión.",
+        "viz_p": "Cuatro gráficos de esa misma corrida. Cada uno muestra cómo el software convierte los datos en una decisión.",
         "viz_k": ["Qué se ve", "Cómo lo arma el software", "En esta corrida"],
         "viz": [
             ("1_ranking_flota.png", "Ranking de riesgo de la flota",
@@ -456,6 +457,10 @@ HOME = {
              "A la izquierda, el porcentaje de contenedores en cada nivel; a la derecha, la distribución de la puntuación de anomalía.",
              "La anomalía compara el último registro de cada contenedor con el comportamiento de toda la flota, de 0 (normal) a 1 (muy raro). No es una probabilidad de falla: un contenedor puede ser raro y estar bien. Por eso el nivel combina las probabilidades, las reglas y la anomalía, y no depende solo de esta última.",
              "<b>80 % de los contenedores quedan en BAJO, 10 % en MEDIO y 10 % en ALTO.</b> La mediana de la anomalía es 0,74 y 34 de 80 pasan de 0,8. Los 8 contenedores ALTO tienen anomalía alta, pero 21 de los 64 BAJO también pasan de 0,8: la anomalía sola no basta para decidir."),
+            ("5_anomalia_vs_horas.png", "Anomalía frente a horas de viaje",
+             "Cada punto es un contenedor: en horizontal, las horas de viaje (entre unas 290 y 660, es decir, de 12 a 28 días) y en vertical, su puntuación de anomalía. El color indica la marca: rojo es Carrier y azul es StarCool.",
+             "Ubica cada contenedor según las horas que duró su registro y su anomalía, para comprobar si los viajes largos se ven más raros. Si hubiera relación, los puntos formarían una pendiente; una nube sin forma quiere decir que no la hay. Con los mismos datos se separa la lista de contenedores con anomalía mayor de 0,8 y más de 400 horas, para revisarlos primero.",
+             "La nube <b>no tiene pendiente</b>: hay viajes cortos y largos con anomalías altas y bajas, y los dos colores se mezclan. Hay <b>21 contenedores con anomalía &gt; 0,8 y más de 400 h</b>: 6 están en ALTO, 4 en MEDIO y 11 en BAJO. Estos últimos son raros, pero sin señales de falla cercana."),
         ],
         # base de datos de la flota
         "fleet_h": "Una base de datos virtual de toda la flota",
@@ -655,7 +660,7 @@ HOME = {
         ],
         "rep_note": "Real rows from a run on 80 simulated Guayaquil-climate trips; the reasons are shown shortened. A dash (—) under alarm means an alarm already happened in that window, so there is no “new” one to predict.",
         "viz_h": "The charts it produces",
-        "viz_p": "The three main charts of that same run. Each one shows how the software turns data into a decision.",
+        "viz_p": "Four charts from that same run. Each one shows how the software turns data into a decision.",
         "viz_k": ["What you see", "How the software builds it", "In this run"],
         "viz": [
             ("1_ranking_flota.png", "Fleet risk ranking",
@@ -670,6 +675,10 @@ HOME = {
              "Left, the share of containers at each level; right, the distribution of the anomaly score.",
              "The anomaly compares each container's last reading with the behaviour of the whole fleet, from 0 (normal) to 1 (very unusual). It is not a failure probability: a container can be unusual and fine. That is why the level combines the probabilities, the rules and the anomaly instead of relying on the anomaly alone.",
              "<b>80 % of containers end up at LOW, 10 % at MEDIUM and 10 % at HIGH.</b> The median anomaly is 0.74 and 34 of 80 are above 0.8. All 8 HIGH containers have a high anomaly, but 21 of the 64 LOW ones are also above 0.8: anomaly alone is not enough to decide."),
+            ("5_anomalia_vs_horas.png", "Anomaly versus trip hours",
+             "Each dot is a container: trip hours on the horizontal axis (about 290 to 660, i.e. 12 to 28 days) and its anomaly score on the vertical axis. Colour shows the brand: red is Carrier and blue is StarCool.",
+             "It places each container by the hours its log lasted and its anomaly, to check whether long trips look more unusual. If there were a relationship, the dots would form a slope; a shapeless cloud means there is none. The same data gives the list of containers with anomaly above 0.8 and more than 400 hours, to check them first.",
+             "The cloud <b>has no slope</b>: short and long trips show both high and low anomaly, and the two colours mix. <b>21 containers have anomaly &gt; 0.8 and more than 400 h</b>: 6 are HIGH, 4 MEDIUM and 11 LOW. The last ones are unusual but show no sign of a near failure."),
         ],
         "fleet_h": "A virtual database of the whole fleet",
         "fleet_p": "Besides warning trip by trip, the software is designed to be the virtual register of all refrigerated containers: each unit with its number, brand, history and risk level, always in view and sortable.",
