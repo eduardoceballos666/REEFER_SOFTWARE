@@ -194,8 +194,9 @@ _RAW_CSS = """
 .rp-ex figcaption {margin: 8px 0 0 !important; padding: 0 !important; font-size: .98rem !important; line-height: 1.45 !important; color: var(--body-text-color) !important;}
 .rp-ex-txt {min-width: 0;}
 .rp-ex-txt .rp-steps {margin-top: 0;}
-.rp-dev {margin-top: 6px; padding: 14px 18px 16px; border-radius: 12px; background: rgba(238, 139, 31, .13); border-left: 6px solid #ee8b1f;}
-.rp-dev .rp-k {display: block; font-weight: 700; font-size: .95rem; color: #9a5a05; margin-bottom: 2px;}
+.rp-devs {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; align-items: start;}
+.rp-dev {min-width: 0; padding: 14px 18px 16px; border-radius: 12px; background: rgba(238, 139, 31, .13); border-left: 6px solid #ee8b1f;}
+.rp-dev p.rp-dev-note {padding: 8px 12px; border-radius: 8px; background: rgba(201, 58, 40, .13); border-left: 4px solid #c93a28; font-size: 1rem;}
 .rp-dev h3 {font-family: var(--rp-head) !important; font-weight: 800 !important; font-size: 1.7rem !important; line-height: 1.05 !important;
     margin: 0 0 6px !important; padding: 0 !important; border: 0 !important; color: var(--body-text-color) !important;}
 .rp-dev p {margin: 0 0 10px; font-size: 1.04rem; line-height: 1.55;}
@@ -265,7 +266,7 @@ _RAW_CSS = """
   .rp-flow > div:not(:last-child)::after {display: none;}
   .rp-sec {grid-template-columns: minmax(0, 1fr); padding: 32px 2px 30px;}
   .rp-flowsec h2, .rp-sec h2 {font-size: 2.1rem !important;}
-  .rp-qa, .rp-brands, .rp-ml, .rp-ml.rp-four, .rp-out, .rp-vz, .rp-fleet, .rp-nowadd, .rp-band {grid-template-columns: minmax(0, 1fr);}
+  .rp-qa, .rp-brands, .rp-ml, .rp-ml.rp-four, .rp-out, .rp-vz, .rp-fleet, .rp-nowadd, .rp-band, .rp-devs {grid-template-columns: minmax(0, 1fr);}
   .rp-ex {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;}
   .rp-ex-txt {grid-column: 1 / -1;}
   .rp-id {font-size: 1.55rem;}
@@ -386,9 +387,16 @@ HOME = {
             ("descarga_lector.jpg", 499, 786, "Dispositivo URA, según el rótulo del video: lector portátil con pantalla y botones de flechas.",
              "Lector portátil naranja con pantalla y botones de flechas, frente a una unidad Carrier"),
         ],
-        "ex_dev": ("Dispositivo que lee los datos", "URA (USB RS232 Adapter)",
-                   "AM-Solution lo ofrece como herramienta de servicio para contenedores refrigerados. Entre sus funciones está la descarga de datos del equipo, y lo lista como compatible con Carrier, Thermo King, Star Cool y Daikin.",
-                   "Ver el URA en la página de AM-Solution", "https://am-solution.com/innovative-parts/ura/"),
+        "ex_dev_h": "Dispositivos que leen los datos",
+        "ex_devs": [
+            ("URA (USB RS232 Adapter)",
+             "AM-Solution lo ofrece como herramienta de servicio para contenedores refrigerados. Entre sus funciones está la descarga de datos del equipo, y lo lista como compatible con Carrier, Thermo King, Star Cool y Daikin.",
+             "", "Ver el URA en la página de AM-Solution", "https://am-solution.com/innovative-parts/ura/"),
+            ("UHA ML3 (USB Host Adapter)",
+             "AM-Solution lo ofrece para controladores Carrier ML2i y ML3: sirve para bajar datos del controlador, cargar software y hacer funciones de servicio.",
+             "Aviso de AM-Solution: en esa página indica que las primeras versiones de este adaptador (AMS2000-003 y AMS2000-012) están descontinuadas, que no deben seguir usándose y que las reemplaza el UHA 2.0 (AMS2000-020).",
+             "Ver el UHA ML3 en la página de AM-Solution", "https://am-solution.com/innovative-parts/uha-ml3/"),
+        ],
         "ex_steps": [
             ("Se conecta el dispositivo", "Un dispositivo de descarga se conecta al controlador de la unidad Carrier. Puede ser un módulo, como el de la primera foto, o un lector portátil, como el de la segunda."),
             ("Se baja el registro", "El controlador entrega el registro que guardó durante el viaje: lecturas de temperatura, corriente y presiones, más las alarmas y eventos."),
@@ -627,9 +635,16 @@ HOME = {
             ("descarga_lector.jpg", 499, 786, "URA device, as labelled in the video: a handheld reader with a screen and arrow buttons.",
              "Orange handheld reader with a screen and arrow buttons, in front of a Carrier unit"),
         ],
-        "ex_dev": ("The device that reads the data", "URA (USB RS232 Adapter)",
-                   "AM-Solution offers it as a service tool for refrigerated containers. Among its functions is downloading the unit's data, and it lists it as compatible with Carrier, Thermo King, Star Cool and Daikin.",
-                   "See the URA on AM-Solution's page", "https://am-solution.com/innovative-parts/ura/"),
+        "ex_dev_h": "Devices that read the data",
+        "ex_devs": [
+            ("URA (USB RS232 Adapter)",
+             "AM-Solution offers it as a service tool for refrigerated containers. Among its functions is downloading the unit's data, and it lists it as compatible with Carrier, Thermo King, Star Cool and Daikin.",
+             "", "See the URA on AM-Solution's page", "https://am-solution.com/innovative-parts/ura/"),
+            ("UHA ML3 (USB Host Adapter)",
+             "AM-Solution offers it for Carrier ML2i and ML3 controllers: it downloads data from the controller, uploads software and performs service functions.",
+             "Notice from AM-Solution: on that page it states that the first versions of this adapter (AMS2000-003 and AMS2000-012) are discontinued, must no longer be used, and are replaced by the UHA 2.0 (AMS2000-020).",
+             "See the UHA ML3 on AM-Solution's page", "https://am-solution.com/innovative-parts/uha-ml3/"),
+        ],
         "ex_steps": [
             ("The device is connected", "A download device is connected to the Carrier unit's controller. It can be a module, as in the first photo, or a handheld reader, as in the second."),
             ("The log is downloaded", "The controller hands over the log it kept during the trip: temperature, current and pressure readings, plus the alarms and events."),
@@ -868,11 +883,12 @@ def home_html(lang: str) -> str:
         for i, (t, p) in enumerate(h["ex_steps"], start=1)
     )
 
-    k_dev, name_dev, txt_dev, link_dev, url_dev = h["ex_dev"]
-    ex_dev = (
-        f'<div class="rp-dev"><span class="rp-k">{esc(k_dev)}</span><h3>{esc(name_dev)}</h3><p>{esc(txt_dev)}</p>'
-        f'<a href="{esc(url_dev)}" target="_blank" rel="noopener noreferrer">{esc(link_dev)}</a></div>'
-    )
+    ex_dev = f'<p class="rp-subh">{esc(h["ex_dev_h"])}</p><div class="rp-devs">' + "".join(
+        f'<div class="rp-dev"><h3>{esc(name)}</h3><p>{esc(txt)}</p>'
+        + (f'<p class="rp-dev-note">{esc(note)}</p>' if note else "")
+        + f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(link)}</a></div>'
+        for name, txt, note, link, url in h["ex_devs"]
+    ) + "</div>"
 
     # ---- cómo funciona
     steps = "".join(
@@ -934,7 +950,7 @@ def home_html(lang: str) -> str:
         f'<p class="rp-subh">{esc(h["events_h"])}</p><ul class="rp-events">{events}</ul>'
         f'<p style="margin-top:14px">{esc(h["trace_note"])}</p></div></section>'
         f'<section class="rp-sec rp-wide"><h2>{esc(h["ex_h"])}</h2><div class="rp-body"><p>{esc(h["ex_p"])}</p>'
-        f'<div class="rp-ex">{ex_figs}<div class="rp-ex-txt"><ol class="rp-steps">{ex_steps}</ol>{ex_dev}</div></div>'
+        f'<div class="rp-ex">{ex_figs}<div class="rp-ex-txt"><ol class="rp-steps">{ex_steps}</ol></div></div>{ex_dev}'
         f'<p class="rp-small" style="margin-top:12px">{esc(h["ex_note"])}</p></div></section>'
         f'<section class="rp-sec"><h2>{esc(h["how_h"])}</h2><div class="rp-body"><ol class="rp-steps">{steps}</ol></div></section>'
         f'<section class="rp-sec rp-wide"><h2>{esc(h["ml_h"])}</h2><div class="rp-body"><p>{esc(h["ml_p"])}</p>'
