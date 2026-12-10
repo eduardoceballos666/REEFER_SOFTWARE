@@ -69,7 +69,7 @@ Tiene un selector **Español / English** que cambia toda la página, incluidos l
 - **Demo con datos simulados:** simula viajes (clima de Guayaquil o templado), entrena y muestra los resultados (más o menos 1 minuto con 40 viajes en una computadora normal).
 - **Mis registros:** sube archivos CSV/TXT/TSV/LOG (o un ZIP) y se entrena con ellos. Opcionalmente sube «viajes nuevos» para evaluarlos con un modelo entrenado en el historial. Las opciones avanzadas permiten forzar marca, unidad, tolerancias, correspondencia de columnas y fila del encabezado.
 
-Estas dos últimas pestañas se ven al ejecutar la interfaz en tu computadora. En el Space de Hugging Face (que define `SPACE_ID`) quedan ocultas, para que la página sea solo la presentación; la variable `REEFER_SHOW_TOOLS=1` (o `0`) fuerza mostrarlas (u ocultarlas) en cualquier lado.
+Las cuatro pestañas se ven al ejecutar la interfaz en tu computadora. En el Space de Hugging Face (que define `SPACE_ID`) la interfaz es solo la página de inicio, sin pestañas, sin demo y sin subida de archivos; la variable `REEFER_SHOW_TOOLS=1` (o `0`) fuerza mostrar las cuatro pestañas (u ocultarlas) en cualquier lado.
 
 Se descarga el informe, la evaluación y el modelo. En un servidor compartido hay límites (250 contenedores, 300 archivos, 40 MB por archivo); los archivos se borran en cerca de una hora. Si tus registros son confidenciales, ejecuta la interfaz en tu computadora.
 

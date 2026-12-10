@@ -53,8 +53,8 @@ ALLOWED_EXT = {".csv", ".txt", ".tsv", ".log"}
 WORK_ROOT = Path(tempfile.gettempdir()) / "reefer_web"
 KEEP_SECONDS = 3600
 PLOT_LOCK = threading.Lock()  # pyplot keeps global state: draw one figure at a time
-# The two working tabs (demo and "my logs") are shown when the app runs on your own computer. On a Hugging Face Space
-# (which sets SPACE_ID) the page is a presentation only, so they are hidden; REEFER_SHOW_TOOLS=1 or 0 overrides this.
+# On your own computer the app has four tabs (home, notebook examples, demo, "my logs"). On a Hugging Face Space (which
+# sets SPACE_ID) it is only the presentation page, with no tabs and nothing to run; REEFER_SHOW_TOOLS=1 or 0 overrides this.
 SHOW_TOOLS = os.environ.get("REEFER_SHOW_TOOLS", "0" if os.environ.get("SPACE_ID") else "1") == "1"
 
 # --------------------------------------------------------------------------------------- texts
@@ -730,7 +730,95 @@ def render(lang, st, current_cid=None):
 # (la página de inicio está en web_home.py; los estilos base y la galería de ejemplos, en web_ui.py)
 
 
+def _home_blocks(es: str) -> None:
+    """The presentation page: photo collage and the sections below it."""
+    reg(gr.HTML(hero_html(es)), value=hero_html)
+    reg(gr.HTML(home_html(es)), value=home_html)
+
+
+def _work_tabs(es: str) -> dict:
+    """Gallery, demo and "my logs" tabs (local use). Call inside ``gr.Tabs()``; returns what the event handlers need."""
+    with gr.Tab(T(es, "tab_examples"), id="examples") as tab_examples:
+        reg(tab_examples, label="tab_examples")
+        reg(gr.Markdown(f"### {H[es]['gal_title']}"), value=lambda lang: f"### {H[lang]['gal_title']}")
+        reg(gr.HTML(gallery_html(es)), value=gallery_html)
+
+    with gr.Tab(T(es, "tab_demo"), id="demo") as tab_demo:
+        reg(tab_demo, label="tab_demo")
+        reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
+        reg(gr.Markdown(T(es, "demo_intro")), value="demo_intro")
+        with gr.Row():
+            n_sl = reg(gr.Slider(12, 120, value=40, step=4, label=T(es, "n_label"), info=T(es, "n_info")),
+                       label="n_label", info="n_info")
+            seed_num = reg(gr.Number(value=11, precision=0, label=T(es, "seed_label")), label="seed_label")
+            clim_dd = reg(gr.Dropdown(choices=climate_choices(es), value="guayaquil", label=T(es, "clim_label")),
+                          label="clim_label", choices=climate_choices)
+        demo_btn = reg(gr.Button(T(es, "demo_btn"), variant="primary"), value="demo_btn")
+
+    with gr.Tab(T(es, "tab_logs"), id="logs") as tab_logs:
+        reg(tab_logs, label="tab_logs")
+        reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
+        reg(gr.Markdown(T(es, "logs_intro")), value="logs_intro")
+        files_in = reg(
+            gr.File(label=T(es, "files_label"), file_count="multiple",
+                    file_types=[".csv", ".txt", ".tsv", ".log", ".zip"]),
+            label="files_label")
+        with gr.Accordion(T(es, "adv_label"), open=False) as adv:
+            reg(adv, label="adv_label")
+            with gr.Row():
+                brand_dd = reg(gr.Dropdown(choices=brand_choices(es), value="auto", label=T(es, "brand_label")),
+                               label="brand_label", choices=brand_choices)
+                unit_dd = reg(gr.Dropdown(choices=unit_choices(es), value="auto", label=T(es, "unit_label")),
+                              label="unit_label", choices=unit_choices)
+            with gr.Row():
+                tolch = reg(gr.Number(value=2.0, minimum=0.5, maximum=10, label=T(es, "tolch_label")), label="tolch_label")
+                tolfr = reg(gr.Number(value=3.0, minimum=0.5, maximum=10, label=T(es, "tolfr_label")), label="tolfr_label")
+            map_tb = reg(gr.Textbox(lines=3, label=T(es, "map_label"), info=T(es, "map_info")),
+                         label="map_label", info="map_info")
+            hdr_num = reg(gr.Number(value=None, precision=0, label=T(es, "hdr_label"), info=T(es, "hdr_info")),
+                          label="hdr_label", info="hdr_info")
+        with gr.Accordion(T(es, "new_label"), open=False) as new_acc:
+            reg(new_acc, label="new_label")
+            reg(gr.Markdown(T(es, "new_intro")), value="new_intro")
+            new_in = reg(
+                gr.File(label=T(es, "new_files_label"), file_count="multiple",
+                        file_types=[".csv", ".txt", ".tsv", ".log", ".zip"]),
+                label="new_files_label")
+        analyze_btn = reg(gr.Button(T(es, "analyze_btn"), variant="primary"), value="analyze_btn")
+        with gr.Accordion(T(es, "help_label"), open=False) as help_acc:
+            reg(help_acc, label="help_label")
+            reg(gr.Markdown(TEXT[es]["help"]), value="help")
+    return dict(n_sl=n_sl, seed_num=seed_num, clim_dd=clim_dd, demo_btn=demo_btn, files_in=files_in, new_in=new_in,
+                brand_dd=brand_dd, unit_dd=unit_dd, tolch=tolch, tolfr=tolfr, map_tb=map_tb, hdr_num=hdr_num,
+                analyze_btn=analyze_btn)
+
+
+def _results_section(es: str) -> dict:
+    """Status line and results (evaluation, ranking, table, one container, downloads) shown below the tabs."""
+    status_md = gr.Markdown("")
+    with gr.Column(visible=False) as results:
+        reg(gr.Markdown(T(es, "h_eval")), value="h_eval")
+        eval_note = gr.Markdown("")
+        eval_df = gr.Dataframe(interactive=False, wrap=True, max_height=320,
+                               column_widths=[150, 100, 110, 80, 110, 120, 130, 130, 130])
+        reg(gr.Markdown(T(es, "h_fleet")), value="h_fleet")
+        fleet_img = gr.Image(type="pil", interactive=False, show_label=False)
+        reg(gr.Markdown(T(es, "h_table")), value="h_table")
+        table_df = gr.Dataframe(interactive=False, wrap=True, max_height=420,
+                                column_widths=[130, 90, 80, 120, 110, 110, 120, 520])
+        reg(gr.Markdown(T(es, "h_detail")), value="h_detail")
+        cont_dd = gr.Dropdown(choices=[], label=T(es, "container_label"), filterable=True)
+        tl_img = gr.Image(type="pil", interactive=False, show_label=False)
+        with gr.Row():
+            dl_report = gr.DownloadButton(T(es, "dl_report"))
+            dl_eval = gr.DownloadButton(T(es, "dl_eval"))
+            dl_model = gr.DownloadButton(T(es, "dl_model"))
+    return dict(status_md=status_md, results=results, eval_note=eval_note, eval_df=eval_df, fleet_img=fleet_img,
+                table_df=table_df, cont_dd=cont_dd, tl_img=tl_img, dl_report=dl_report, dl_eval=dl_eval, dl_model=dl_model)
+
+
 def build_app(show_tools: bool | None = None) -> gr.Blocks:
+    """The web app. With ``show_tools`` it has four tabs (home, examples, demo, my logs); without, it is just the home page."""
     REG.clear()
     es = "es"
     tools = SHOW_TOOLS if show_tools is None else show_tools
@@ -747,103 +835,42 @@ def build_app(show_tools: bool | None = None) -> gr.Blocks:
                     label="Idioma / Language", elem_id="lang-box",
                 )
 
-        with gr.Tabs():
-            with gr.Tab(T(es, "tab_home"), id="home") as tab_home:
-                reg(tab_home, label="tab_home")
-                reg(gr.HTML(hero_html(es)), value=hero_html)
-                reg(gr.HTML(home_html(es)), value=home_html)
-
-            with gr.Tab(T(es, "tab_examples"), id="examples") as tab_examples:
-                reg(tab_examples, label="tab_examples")
-                reg(gr.Markdown(f"### {H[es]['gal_title']}"), value=lambda lang: f"### {H[lang]['gal_title']}")
-                reg(gr.HTML(gallery_html(es)), value=gallery_html)
-
-            with gr.Tab(T(es, "tab_demo"), id="demo", visible=tools) as tab_demo:
-                reg(tab_demo, label="tab_demo")
-                reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
-                reg(gr.Markdown(T(es, "demo_intro")), value="demo_intro")
-                with gr.Row():
-                    n_sl = reg(gr.Slider(12, 120, value=40, step=4, label=T(es, "n_label"), info=T(es, "n_info")),
-                               label="n_label", info="n_info")
-                    seed_num = reg(gr.Number(value=11, precision=0, label=T(es, "seed_label")), label="seed_label")
-                    clim_dd = reg(gr.Dropdown(choices=climate_choices(es), value="guayaquil", label=T(es, "clim_label")),
-                                  label="clim_label", choices=climate_choices)
-                demo_btn = reg(gr.Button(T(es, "demo_btn"), variant="primary"), value="demo_btn")
-
-            with gr.Tab(T(es, "tab_logs"), id="logs", visible=tools) as tab_logs:
-                reg(tab_logs, label="tab_logs")
-                reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
-                reg(gr.Markdown(T(es, "logs_intro")), value="logs_intro")
-                files_in = reg(
-                    gr.File(label=T(es, "files_label"), file_count="multiple",
-                            file_types=[".csv", ".txt", ".tsv", ".log", ".zip"]),
-                    label="files_label")
-                with gr.Accordion(T(es, "adv_label"), open=False) as adv:
-                    reg(adv, label="adv_label")
-                    with gr.Row():
-                        brand_dd = reg(gr.Dropdown(choices=brand_choices(es), value="auto", label=T(es, "brand_label")),
-                                       label="brand_label", choices=brand_choices)
-                        unit_dd = reg(gr.Dropdown(choices=unit_choices(es), value="auto", label=T(es, "unit_label")),
-                                      label="unit_label", choices=unit_choices)
-                    with gr.Row():
-                        tolch = reg(gr.Number(value=2.0, minimum=0.5, maximum=10, label=T(es, "tolch_label")), label="tolch_label")
-                        tolfr = reg(gr.Number(value=3.0, minimum=0.5, maximum=10, label=T(es, "tolfr_label")), label="tolfr_label")
-                    map_tb = reg(gr.Textbox(lines=3, label=T(es, "map_label"), info=T(es, "map_info")),
-                                 label="map_label", info="map_info")
-                    hdr_num = reg(gr.Number(value=None, precision=0, label=T(es, "hdr_label"), info=T(es, "hdr_info")),
-                                  label="hdr_label", info="hdr_info")
-                with gr.Accordion(T(es, "new_label"), open=False) as new_acc:
-                    reg(new_acc, label="new_label")
-                    reg(gr.Markdown(T(es, "new_intro")), value="new_intro")
-                    new_in = reg(
-                        gr.File(label=T(es, "new_files_label"), file_count="multiple",
-                                file_types=[".csv", ".txt", ".tsv", ".log", ".zip"]),
-                        label="new_files_label")
-                analyze_btn = reg(gr.Button(T(es, "analyze_btn"), variant="primary"), value="analyze_btn")
-                with gr.Accordion(T(es, "help_label"), open=False) as help_acc:
-                    reg(help_acc, label="help_label")
-                    reg(gr.Markdown(TEXT[es]["help"]), value="help")
-
-        status_md = gr.Markdown("")
-        with gr.Column(visible=False) as results:
-            reg(gr.Markdown(T(es, "h_eval")), value="h_eval")
-            eval_note = gr.Markdown("")
-            eval_df = gr.Dataframe(interactive=False, wrap=True, max_height=320,
-                                   column_widths=[150, 100, 110, 80, 110, 120, 130, 130, 130])
-            reg(gr.Markdown(T(es, "h_fleet")), value="h_fleet")
-            fleet_img = gr.Image(type="pil", interactive=False, show_label=False)
-            reg(gr.Markdown(T(es, "h_table")), value="h_table")
-            table_df = gr.Dataframe(interactive=False, wrap=True, max_height=420,
-                                    column_widths=[130, 90, 80, 120, 110, 110, 120, 520])
-            reg(gr.Markdown(T(es, "h_detail")), value="h_detail")
-            cont_dd = gr.Dropdown(choices=[], label=T(es, "container_label"), filterable=True)
-            tl_img = gr.Image(type="pil", interactive=False, show_label=False)
-            with gr.Row():
-                dl_report = gr.DownloadButton(T(es, "dl_report"))
-                dl_eval = gr.DownloadButton(T(es, "dl_eval"))
-                dl_model = gr.DownloadButton(T(es, "dl_model"))
+        if tools:
+            with gr.Tabs():
+                with gr.Tab(T(es, "tab_home"), id="home") as tab_home:
+                    reg(tab_home, label="tab_home")
+                    _home_blocks(es)
+                w = _work_tabs(es)
+            r = _results_section(es)
+        else:
+            _home_blocks(es)  # presentation only: no tabs, nothing to upload or run
 
         reg(gr.Markdown(T(es, "footer"), elem_id="footer"), value="footer")
-
-        result_outputs = [status_md, results, eval_note, eval_df, fleet_img, table_df, cont_dd, tl_img,
-                          dl_report, dl_eval, dl_model]
         ui_components = [c for c, _ in REG]
 
-        def on_lang(lang, st, cid):
-            return ui_texts(lang) + list(render(lang, st, cid))
+        if not tools:
+            lang_radio.change(lambda lang: ui_texts(lang), inputs=lang_radio, outputs=ui_components, show_progress="hidden")
+        else:
+            result_outputs = [r["status_md"], r["results"], r["eval_note"], r["eval_df"], r["fleet_img"], r["table_df"],
+                              r["cont_dd"], r["tl_img"], r["dl_report"], r["dl_eval"], r["dl_model"]]
 
-        lang_radio.change(on_lang, inputs=[lang_radio, state, cont_dd], outputs=ui_components + result_outputs,
-                          show_progress="hidden")
+            def on_lang(lang, st, cid):
+                return ui_texts(lang) + list(render(lang, st, cid))
 
-        demo_btn.click(run_demo, inputs=[lang_radio, n_sl, seed_num, clim_dd], outputs=state,
-                       concurrency_id="heavy", concurrency_limit=1).then(
-            render, inputs=[lang_radio, state], outputs=result_outputs)
-        analyze_btn.click(
-            run_files,
-            inputs=[lang_radio, files_in, new_in, brand_dd, unit_dd, tolch, tolfr, map_tb, hdr_num],
-            outputs=state, concurrency_id="heavy", concurrency_limit=1,
-        ).then(render, inputs=[lang_radio, state], outputs=result_outputs)
-        cont_dd.input(timeline_image, inputs=[lang_radio, state, cont_dd], outputs=tl_img, show_progress="minimal")
+            lang_radio.change(on_lang, inputs=[lang_radio, state, r["cont_dd"]], outputs=ui_components + result_outputs,
+                              show_progress="hidden")
+
+            w["demo_btn"].click(run_demo, inputs=[lang_radio, w["n_sl"], w["seed_num"], w["clim_dd"]], outputs=state,
+                                concurrency_id="heavy", concurrency_limit=1).then(
+                render, inputs=[lang_radio, state], outputs=result_outputs)
+            w["analyze_btn"].click(
+                run_files,
+                inputs=[lang_radio, w["files_in"], w["new_in"], w["brand_dd"], w["unit_dd"], w["tolch"], w["tolfr"],
+                        w["map_tb"], w["hdr_num"]],
+                outputs=state, concurrency_id="heavy", concurrency_limit=1,
+            ).then(render, inputs=[lang_radio, state], outputs=result_outputs)
+            r["cont_dd"].input(timeline_image, inputs=[lang_radio, state, r["cont_dd"]], outputs=r["tl_img"],
+                               show_progress="minimal")
 
     demo.queue(max_size=8)
     return demo

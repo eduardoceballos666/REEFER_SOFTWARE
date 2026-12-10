@@ -183,21 +183,24 @@ def test_app_builds_with_home_tab_first_and_without_github_links():
         assert "github.com" not in app.TEXT[lang]["footer"]
 
 
-def test_working_tabs_can_be_hidden_for_the_presentation_only_space():
-    """With show_tools=False the demo and logs tabs exist but are not visible; the home and examples tabs are."""
+def test_presentation_only_mode_has_no_tabs_or_tools():
+    """With show_tools=False the app is just the home page: no tabs, no uploads, no demo, only the language switch."""
     import app
 
-    def visibility(show):
+    def config(show):
         try:
-            cfg = app.build_app(show_tools=show).get_config_file()
+            return app.build_app(show_tools=show).get_config_file()
         finally:
             app.build_app()  # rebuild so the shared language registry belongs to the module-level app again
-        return {c["props"].get("label"): c["props"].get("visible", True) for c in cfg["components"] if c["type"] == "tabitem"}
 
-    hidden = visibility(False)
-    assert hidden["🏠 Inicio"] and hidden["📊 Ejemplos del cuaderno"]
-    assert not hidden["🧪 Demo con datos simulados"] and not hidden["📂 Mis registros"]
-    shown = visibility(True)
-    assert all(shown[k] for k in shown)
+    hidden = config(False)
+    types = {c["type"] for c in hidden["components"]}
+    assert not types & {"tabs", "tabitem", "file", "button", "slider", "dataframe", "downloadbutton"}
+    assert any("rp-top" in str(c["props"].get("value", "")) for c in hidden["components"])
+    assert len(hidden["dependencies"]) == 1  # only the Español / English switch
+    shown = config(True)
+    labels = [c["props"].get("label") for c in shown["components"] if c["type"] == "tabitem"]
+    assert labels[:4] == ["🏠 Inicio", "📊 Ejemplos del cuaderno", "🧪 Demo con datos simulados", "📂 Mis registros"]
+    assert len(shown["dependencies"]) > 1
     # on a Hugging Face Space (SPACE_ID set) the tools default to hidden; anywhere else they are shown
     assert app.SHOW_TOOLS is True
