@@ -40,7 +40,7 @@ from reefer_predict.pipeline import train  # noqa: E402
 from reefer_predict.plots import container_timeline_chart, fleet_risk_chart  # noqa: E402
 from reefer_predict.simulate import simulate_dataset  # noqa: E402
 from web_home import FONTS_HEAD, HOME_CSS, brandbar_html, hero_html, home_html  # noqa: E402
-from web_ui import CSS, H, gallery_html  # noqa: E402
+from web_ui import CSS, H, footer_html, gallery_html  # noqa: E402
 
 # Limits that keep a small shared server healthy (the command line has none of them).
 MAX_FILES = 300
@@ -166,7 +166,6 @@ TEXT: dict[str, dict[str, str]] = {
         "p_read": "Leyendo registros…",
         "p_train": "Entrenando el modelo (es la parte lenta)…",
         "p_score": "Evaluando contenedores…",
-        "footer": "Reefer Predictor · Interfaz en español e inglés",
         "help": """
 **Cómo sacar los registros de cada equipo**
 
@@ -310,7 +309,6 @@ canónicos: `setpoint`, `supply_temp`, `return_temp`, `ambient_temp`, `humidity`
         "p_read": "Reading logs…",
         "p_train": "Training the model (the slow part)…",
         "p_score": "Scoring containers…",
-        "footer": "Reefer Predictor · Interface in Spanish and English",
         "help": """
 **How to get the logs out of each unit**
 
@@ -845,7 +843,7 @@ def build_app(show_tools: bool | None = None) -> gr.Blocks:
         else:
             _home_blocks(es)  # presentation only: no tabs, nothing to upload or run
 
-        reg(gr.Markdown(T(es, "footer"), elem_id="footer"), value="footer")
+        reg(gr.HTML(footer_html(es), elem_id="footer"), value=footer_html)
         ui_components = [c for c, _ in REG]
 
         if not tools:

@@ -28,10 +28,20 @@ button[role="tab"] {font-size: 1.12rem !important; font-weight: 700 !important; 
 button.primary {font-size: 1.15rem !important; font-weight: 800 !important; padding: 14px 24px !important;}
 #lang-box {max-width: 330px; margin-left: auto;}
 #lang-box .wrap {display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px;}
-#footer {text-align: center; font-size: 1rem; padding: 18px 0;}
-.aviso, .aviso .prose {background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important;}
-.aviso p {margin: 0 !important; font-size: 1.08rem; border-left: 6px solid #ee8b1f; background: rgba(238, 139, 31, .15);
-    padding: 13px 20px; border-radius: 10px;}
+#footer {text-align: center; padding: 18px 0;}
+.gradio-container .rp-credit {margin: 18px auto 8px; padding: 22px 30px 24px; border-radius: 16px; background: #ee8b1f; color: #0f1f2b;
+    text-align: center; box-shadow: 0 8px 22px rgba(238, 139, 31, .35);}
+.gradio-container .rp-credit div, .gradio-container .rp-credit span {margin: 0 !important; padding: 0 !important; color: #0f1f2b !important;
+    font-weight: 800 !important; line-height: 1.2 !important;}
+.gradio-container .rp-credit .rp-credit-name {font-family: var(--rp-head); font-size: clamp(1.5rem, 4.6vw, 2.8rem) !important; letter-spacing: .01em;}
+.gradio-container .rp-credit .rp-credit-name span {white-space: nowrap;}
+.gradio-container .rp-credit .rp-credit-line {display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; margin-top: 10px !important;
+    font-size: clamp(1.05rem, 3.2vw, 1.9rem) !important;}
+.gradio-container .rp-credit .rp-credit-line span {white-space: nowrap;}
+
+@media (max-width: 600px) {
+  .rp-credit {padding: 18px 14px 20px;}
+}
 
 /* ---- galería de ejemplos */
 .rf-intro {font-size: 1.15rem; line-height: 1.65; margin: 4px 0 18px; color: var(--body-text-color);}
@@ -65,6 +75,23 @@ H = {
         "what": "What it shows", "read": "How to read it", "example": "In this example",
     },
 }
+
+
+# Datos de contacto del desarrollador que se muestran al pie de la página (texto en cada idioma)
+CREDIT = {
+    "es": {"role": "Desarrollador del software:", "person": "Ing. Eduardo Ceballos", "phone": "Celular: 0999753633", "email": "eduardoceballos@yahoo.com"},
+    "en": {"role": "Software developer:", "person": "Ing. Eduardo Ceballos", "phone": "Mobile: 0999753633", "email": "eduardoceballos@yahoo.com"},
+}
+
+
+def footer_html(lang: str) -> str:
+    c = CREDIT[lang]
+    return (
+        '<div class="rp-credit">'
+        f'<div class="rp-credit-name">{escape(c["role"])} <span>{escape(c["person"])}</span></div>'
+        f'<div class="rp-credit-line"><span>{escape(c["phone"])}</span><span>{escape(c["email"])}</span></div>'
+        "</div>"
+    )
 
 
 # ----------------------------------------------------------------------------------- galería

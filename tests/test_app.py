@@ -179,8 +179,13 @@ def test_app_builds_with_home_tab_first_and_without_github_links():
     assert labels[:4] == ["🏠 Inicio", "📊 Ejemplos del cuaderno", "🧪 Demo con datos simulados", "📂 Mis registros"]
     text = " ".join(str(c["props"].get("value", "")) for c in cfg["components"])
     assert "github.com" not in text and "colab.research" not in text
+    import web_ui
+
     for lang in ("es", "en"):
-        assert "github.com" not in app.TEXT[lang]["footer"]
+        foot = web_ui.footer_html(lang)
+        assert "github.com" not in foot and "<a " not in foot
+        assert "0999753633" in foot and "eduardoceballos@yahoo.com" in foot and "Ing. Eduardo Ceballos" in foot
+    assert "Desarrollador del software:" in web_ui.footer_html("es")
 
 
 def test_presentation_only_mode_has_no_tabs_or_tools():
