@@ -166,7 +166,11 @@ def test_home_page_is_bilingual_and_named_reefer_predictor():
         assert page.count('class="rp-viz"') == len(web_home.HOME[lang]["viz"])
         for g in web_home.HOME[lang]["viz"]:
             assert (root / "docs" / "ejemplos" / g[0]).is_file()
-        assert "<a " not in hero + page and "github.com" not in hero + page and "colab" not in (hero + page).lower()
+        # the only link on the page goes to the vendor page of the download device, and opens in a new tab
+        assert "<a " not in hero and page.count("<a ") == 1
+        link = web_home.HOME[lang]["ex_dev"][4]
+        assert link == "https://am-solution.com/innovative-parts/ura/" and f'<a href="{link}" target="_blank" rel="noopener noreferrer">' in page
+        assert "URA" in page and "github.com" not in hero + page and "colab" not in (hero + page).lower()
     # rules inside @media are left unprefixed (Gradio adds its own prefix there); top-level rules are scoped
     css = web_home.HOME_CSS
     assert ".gradio-container .rp-top {" in css
