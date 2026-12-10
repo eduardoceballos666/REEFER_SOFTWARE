@@ -181,3 +181,23 @@ def test_app_builds_with_home_tab_first_and_without_github_links():
     assert "github.com" not in text and "colab.research" not in text
     for lang in ("es", "en"):
         assert "github.com" not in app.TEXT[lang]["footer"]
+
+
+def test_working_tabs_can_be_hidden_for_the_presentation_only_space():
+    """With show_tools=False the demo and logs tabs exist but are not visible; the home and examples tabs are."""
+    import app
+
+    def visibility(show):
+        try:
+            cfg = app.build_app(show_tools=show).get_config_file()
+        finally:
+            app.build_app()  # rebuild so the shared language registry belongs to the module-level app again
+        return {c["props"].get("label"): c["props"].get("visible", True) for c in cfg["components"] if c["type"] == "tabitem"}
+
+    hidden = visibility(False)
+    assert hidden["🏠 Inicio"] and hidden["📊 Ejemplos del cuaderno"]
+    assert not hidden["🧪 Demo con datos simulados"] and not hidden["📂 Mis registros"]
+    shown = visibility(True)
+    assert all(shown[k] for k in shown)
+    # on a Hugging Face Space (SPACE_ID set) the tools default to hidden; anywhere else they are shown
+    assert app.SHOW_TOOLS is True

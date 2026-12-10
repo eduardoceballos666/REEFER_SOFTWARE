@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -52,6 +53,9 @@ ALLOWED_EXT = {".csv", ".txt", ".tsv", ".log"}
 WORK_ROOT = Path(tempfile.gettempdir()) / "reefer_web"
 KEEP_SECONDS = 3600
 PLOT_LOCK = threading.Lock()  # pyplot keeps global state: draw one figure at a time
+# The two working tabs (demo and "my logs") are shown when the app runs on your own computer. On a Hugging Face Space
+# (which sets SPACE_ID) the page is a presentation only, so they are hidden; REEFER_SHOW_TOOLS=1 or 0 overrides this.
+SHOW_TOOLS = os.environ.get("REEFER_SHOW_TOOLS", "0" if os.environ.get("SPACE_ID") else "1") == "1"
 
 # --------------------------------------------------------------------------------------- texts
 TEXT: dict[str, dict[str, str]] = {
@@ -726,9 +730,10 @@ def render(lang, st, current_cid=None):
 # (la página de inicio está en web_home.py; los estilos base y la galería de ejemplos, en web_ui.py)
 
 
-def build_app() -> gr.Blocks:
+def build_app(show_tools: bool | None = None) -> gr.Blocks:
     REG.clear()
     es = "es"
+    tools = SHOW_TOOLS if show_tools is None else show_tools
 
     with gr.Blocks(title="Reefer Predictor · Carrier y StarCool", delete_cache=(1800, 3600)) as demo:
         state = gr.State(None)
@@ -753,7 +758,7 @@ def build_app() -> gr.Blocks:
                 reg(gr.Markdown(f"### {H[es]['gal_title']}"), value=lambda lang: f"### {H[lang]['gal_title']}")
                 reg(gr.HTML(gallery_html(es)), value=gallery_html)
 
-            with gr.Tab(T(es, "tab_demo"), id="demo") as tab_demo:
+            with gr.Tab(T(es, "tab_demo"), id="demo", visible=tools) as tab_demo:
                 reg(tab_demo, label="tab_demo")
                 reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
                 reg(gr.Markdown(T(es, "demo_intro")), value="demo_intro")
@@ -765,7 +770,7 @@ def build_app() -> gr.Blocks:
                                   label="clim_label", choices=climate_choices)
                 demo_btn = reg(gr.Button(T(es, "demo_btn"), variant="primary"), value="demo_btn")
 
-            with gr.Tab(T(es, "tab_logs"), id="logs") as tab_logs:
+            with gr.Tab(T(es, "tab_logs"), id="logs", visible=tools) as tab_logs:
                 reg(tab_logs, label="tab_logs")
                 reg(gr.Markdown(T(es, "notice"), elem_classes="aviso"), value="notice")
                 reg(gr.Markdown(T(es, "logs_intro")), value="logs_intro")
@@ -857,4 +862,6 @@ if __name__ == "__main__":
         button_primary_text_color_dark="#04202a",
         block_label_text_color="#0b5f78",
     )
-    demo.launch(theme=THEME, css=CSS + HOME_CSS, head=FONTS_HEAD, max_file_size="40mb", ssr_mode=False)
+    footer = None if SHOW_TOOLS else ["gradio", "settings"]  # presentation only: no "Use via API" link
+    demo.launch(theme=THEME, css=CSS + HOME_CSS, head=FONTS_HEAD, max_file_size="40mb", ssr_mode=False,
+                footer_links=footer)
